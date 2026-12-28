@@ -685,7 +685,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z27"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z28"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -924,8 +924,34 @@ if ("serviceWorker" in navigator) {
   });
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
 
-  on("waStatusBtn", () => shareCanvas(mainPoster(), "muskan-sachin-status.png",
-    "Muskan & Sachin · 13 May 2027 · Baghua\n" + myLink + "\n#SachinWedsMuskan"));
+  async function shareRoyalStatus(targetLabel) {
+    const caption = "Muskan ♥ Sachin · 13 May 2027 · Baghua\n" + myLink + "\n#SachinWedsMuskan";
+    try {
+      if (!window.__POSTERS) {
+        await new Promise((res, rej) => {
+          const sc = document.createElement("script");
+          sc.src = "posters.js?v=20261228z28"; sc.onload = res; sc.onerror = rej;
+          document.head.appendChild(sc);
+        });
+      }
+      const src = window.__POSTERS && window.__POSTERS.royalStatus;
+      if (src) {
+        const blob = await (await fetch(src)).blob();
+        const file = new File([blob], "muskan-sachin-status.jpg", { type: "image/jpeg" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: caption, title: "Muskan & Sachin Wedding" });
+          note("Choose " + targetLabel + "!");
+          return;
+        }
+        const a = document.createElement("a"); a.href = src; a.download = "muskan-sachin-status.jpg"; a.click();
+        note("Poster saved! Open " + targetLabel + " to post it.");
+        return;
+      }
+    } catch (e) { if (e && e.name === "AbortError") return; }
+    shareCanvas(mainPoster(), "muskan-sachin-status.png", caption);
+  }
+  on("waStatusBtn", () => shareRoyalStatus("WhatsApp → My Status"));
+  on("igStoryBtn", () => shareRoyalStatus("Instagram → Stories"));
   on("waShareBtn", () => {
     const msg = "🙏 सादर निमंत्रण 🙏\nMuskan & Sachin ke Shubh Vivah mein aap sabhi aamantrit hain.\n📅 12–14 May 2027 · Baghua, UP\n👉 " + myLink + "\n#SachinWedsMuskan";
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
@@ -934,12 +960,8 @@ if ("serviceWorker" in navigator) {
     try { await navigator.clipboard.writeText(t); note(msg); }
     catch (e) { note(t); }
   }
+  on("igCaptionBtn", () => copyText("Two families, one celebration ❤️✨\nMuskan ♥ Sachin · 13 May 2027 · Baghua, UP\nInvite link in bio 💌\n#SachinWedsMuskan #IndianWedding #ShubhVivah", "Instagram caption copied!"));
   on("copyLinkBtn", () => copyText(myLink, "Link copied!"));
-  const enc = encodeURIComponent;
-  const tg = document.getElementById("tgShare"), fb = document.getElementById("fbShare"), xx = document.getElementById("xShare");
-  if (tg) tg.href = "https://t.me/share/url?url=" + enc(myLink) + "&text=" + enc("Muskan & Sachin Wedding Invitation · 13 May 2027 · Baghua");
-  if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(myLink);
-  if (xx) xx.href = "https://twitter.com/intent/tweet?text=" + enc("Muskan ♥ Sachin · 13 May 2027 · Baghua #SachinWedsMuskan") + "&url=" + enc(myLink);
 })();
 
 /* ═══ Digital shagun: open GPay/UPI app with amount ═══ */
@@ -965,8 +987,15 @@ if ("serviceWorker" in navigator) {
     if (note) note.textContent = "Opening your UPI app… enter amount and pay 🙏";
     window.location.href = url;
     setTimeout(() => {
-      if (note && !document.hidden) note.textContent = "App didn't open? Please try again, or open GPay and scan the QR poster from Share section.";
+      if (note && !document.hidden) note.textContent = "App didn't open in this browser? Tap 'Copy UPI ID' below and paste in GPay / PhonePe.";
     }, 2500);
+  });
+  const copyUpi = document.getElementById("copyUpiBtn");
+  if (copyUpi) copyUpi.addEventListener("click", async () => {
+    const pa = cfg.upiId || "guptasaurabh98765-2@oksbi";
+    const note = document.getElementById("upiNote");
+    try { await navigator.clipboard.writeText(pa); if (note) note.textContent = "UPI ID copied: " + pa + " ✓"; }
+    catch { if (note) note.textContent = "UPI ID: " + pa; }
   });
 })();
 
@@ -1112,7 +1141,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z27"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z28"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1159,7 +1188,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z27"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z28"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
