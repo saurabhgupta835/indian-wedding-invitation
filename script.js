@@ -1093,3 +1093,33 @@ if ("serviceWorker" in navigator) {
     else { try{ await navigator.clipboard.writeText(url); const n=document.getElementById("shareNote"); if(n)n.textContent="Link copied!"; }catch(e){} }
   });
 })();
+
+/* ═══ Royal UI: loader, hero background, gold dust, parallax ═══ */
+(function(){
+  const loader=document.getElementById("royalLoader");
+  if(loader) setTimeout(()=>{loader.classList.add("gone"); setTimeout(()=>loader.remove(),800);},1100);
+  const hero=document.querySelector(".hero");
+  if(hero && window.__ROYAL_BG){
+    hero.style.backgroundImage="url("+window.__ROYAL_BG+")";
+    let ticking=false;
+    window.addEventListener("scroll",()=>{
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(()=>{
+        const y=window.scrollY;
+        if(y<window.innerHeight) hero.style.backgroundPosition="center calc(18% + "+(y*0.25)+"px)";
+        ticking=false;
+      });
+    },{passive:true});
+  }
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    setInterval(()=>{
+      if(document.hidden) return;
+      const d=document.createElement("span"); d.className="gold-dust";
+      d.style.left=(Math.random()*100)+"vw";
+      const s=3+Math.random()*5; d.style.width=s+"px"; d.style.height=s+"px";
+      d.style.animationDuration=(5+Math.random()*5)+"s";
+      document.body.appendChild(d);
+      setTimeout(()=>d.remove(),10500);
+    },700);
+  }
+})();
