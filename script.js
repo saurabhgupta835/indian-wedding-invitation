@@ -429,32 +429,6 @@
     timeline.appendChild(item);
   });
 
-  /* ── Wishes wall (seed + guest wishes in this browser) ── */
-  const wishList = $("#wishList");
-  const WISH_KEY = "wedding-wishes";
-  function storedWishes() {
-    try { return JSON.parse(localStorage.getItem(WISH_KEY) || "[]"); } catch { return []; }
-  }
-  function renderWishes() {
-    const all = [...storedWishes(), ...(cfg.wishes || [])];
-    wishList.innerHTML = all.map((w) =>
-      `<article class="wish-card"><p>${esc(w.message)}</p><b>— ${esc(w.name)}</b></article>`).join("");
-  }
-  renderWishes();
-  $("#wishForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = $("#wishName").value.trim();
-    const message = $("#wishMessage").value.trim();
-    if (!name || !message) return;
-    const mine = storedWishes();
-    mine.unshift({ name, message });
-    try { localStorage.setItem(WISH_KEY, JSON.stringify(mine.slice(0, 30))); } catch {}
-    renderWishes();
-    e.target.reset();
-    $("#wishNote").textContent = "Thank you! Your wishes are on the wall ✦";
-    burstPetals(50);
-  });
-
   /* ── Digital shagun ───────────────────────────────── */
   const upiEl = $("#upiId") || document.createElement("p");
   if (cfg.upiId) {
@@ -751,7 +725,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z25"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z26"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1253,7 +1227,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z25"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z26"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1300,7 +1274,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z25"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z26"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;

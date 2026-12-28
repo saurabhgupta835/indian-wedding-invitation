@@ -1,5 +1,5 @@
 /* Fresh HTML always; versioned assets served fast, refreshed in background */
-const CACHE = "wedding-v5";
+const CACHE = "wedding-v6";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
