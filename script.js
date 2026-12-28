@@ -160,6 +160,7 @@
     invite.setAttribute("aria-hidden", "false");
     document.body.classList.remove("locked");
     $("#musicBtn").hidden = false;
+    const mb=$("#muteBtn"); if(mb) mb.hidden=false;
     $("#themeBtn").hidden = false;
     $("#bottomNav").hidden = false;
     startPetals();
@@ -341,9 +342,29 @@
     osc.start(when); osc.stop(when + 2.8);
   }
   function musicLoop() {
-    // Sa Pa Sa (upper) Sa — a calm wedding drone, no copyrighted audio.
-    const notes = [196, 294, 392, 294];
-    notes.forEach((f, i) => pluck(f, audioCtx.currentTime + i * 0.85, 0.055));
+    if (window.__muted) return;
+    // Shehnai-like melody + drone + soft tabla, all synthesized, no copyrighted audio.
+    const fast = window.__musicMood === "fast";
+    const step = fast ? 0.42 : 0.62;
+    const melody = fast ? [392,440,494,587,494,440,392,330] : [330,392,440,392,330,294,330,392];
+    melody.forEach((f,i)=>{
+      const t=audioCtx.currentTime+i*step;
+      const osc=audioCtx.createOscillator(), g=audioCtx.createGain(), flt=audioCtx.createBiquadFilter();
+      osc.type="sawtooth"; osc.frequency.value=f;
+      flt.type="lowpass"; flt.frequency.value=1400;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.028,t+0.06);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+step*0.95);
+      osc.connect(flt).connect(g).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t+step);
+      if(i%2===0) pluck(98,t,0.05);            // drone Sa
+      if(i%4===2) pluck(147,t,0.035);          // Pa
+      // tabla-ish tap
+      const tb=audioCtx.createOscillator(), tg=audioCtx.createGain();
+      tb.type="sine"; tb.frequency.setValueAtTime(i%2?320:210,t);
+      tb.frequency.exponentialRampToValueAtTime(90,t+0.12);
+      tg.gain.setValueAtTime(0.06,t); tg.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
+      tb.connect(tg).connect(audioCtx.destination); tb.start(t); tb.stop(t+0.15);
+    });
   }
   async function setMusic(on) {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -352,7 +373,7 @@
     musicBtn.classList.toggle("playing", musicOn);
     musicBtn.setAttribute("aria-pressed", String(musicOn));
     clearInterval(musicTimer);
-    if (musicOn) { musicLoop(); musicTimer = setInterval(musicLoop, 3400); }
+    if (musicOn) { musicLoop(); musicTimer = setInterval(musicLoop, window.__musicMood==="fast"?3400:5000); }
   }
   function startMusic() { setMusic(true).catch(() => {}); }
   musicBtn.addEventListener("click", () => setMusic(!musicOn));
@@ -710,9 +731,13 @@
   const btn = document.getElementById("voiceInviteBtn");
   let audio = null, speaking = false, playedOnce = false, resumeMusic = false;
   function label() { if (btn) btn.textContent = speaking ? "⏹️ रोकें · Stop voice" : "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; }
+  function voiceSrc(){ const l=localStorage.getItem("wedding-voice-lang")||"hi";
+    return l==="en"?(window.__VOICE_EN||window.__VOICE_MP3):l==="bho"?(window.__VOICE_BHO||window.__VOICE_MP3):window.__VOICE_MP3; }
   function ensureAudio() {
-    if (!audio && window.__VOICE_MP3) {
-      audio = new Audio(window.__VOICE_MP3);
+    const src=voiceSrc();
+    if (audio && audio.dataset.src!==src){ audio.pause(); audio=null; speaking=false; }
+    if (!audio && src) {
+      audio = new Audio(src); audio.dataset.src=src;
       audio.preload = "auto";
       audio.addEventListener("playing", () => { speaking = true; playedOnce = true; label(); });
       audio.addEventListener("ended", () => { speaking = false; label(); if ((resumeMusic || window.__musicAfterVoice) && window.__setMusic) window.__setMusic(true); resumeMusic = false; window.__musicAfterVoice = false; });
@@ -732,8 +757,33 @@
   }
   function stop() { if (audio) { audio.pause(); audio.currentTime = 0; } speaking = false; label(); if ((resumeMusic || window.__musicAfterVoice) && window.__setMusic) window.__setMusic(true); resumeMusic = false; window.__musicAfterVoice = false; }
   window.__stopVoice = stop;
-  window.__playVoiceInvite = function () { if (!playedOnce) play(); };
-  if (btn) btn.addEventListener("click", () => { speaking ? stop() : (playedOnce = true, play()); });
+  let sequenced=false;
+  window.__playVoiceInvite = function () {
+    if (playedOnce || sequenced || window.__muted) return;
+    sequenced=true;
+    if (window.__sfx) { window.__sfx.shankh(); window.__sfx.bells(); window.__sfx.whoosh(); }
+    const guest=new URLSearchParams(location.search).get("to");
+    const startVoice=()=>setTimeout(()=>{ if(!playedOnce) play(); }, guest?400:1500);
+    if (guest && "speechSynthesis" in window) {
+      try{ const u=new SpeechSynthesisUtterance(guest+" parivaar ka swagat hai!");
+        u.lang="hi-IN"; u.rate=0.95; let done=false;
+        u.onend=u.onerror=()=>{ if(!done){done=true; startVoice();} };
+        setTimeout(()=>{ if(!done){done=true; startVoice();} },3500);
+        setTimeout(()=>speechSynthesis.speak(u),1500);
+      }catch(e){ startVoice(); }
+    } else startVoice();
+  };
+  if (btn) btn.addEventListener("click", () => { if(window.__muted) return; speaking ? stop() : (playedOnce = true, play()); });
+  document.querySelectorAll(".vlang").forEach((b)=>{
+    if(b.dataset.vlang===(localStorage.getItem("wedding-voice-lang")||"hi")){
+      document.querySelectorAll(".vlang").forEach(x=>x.classList.remove("active")); b.classList.add("active"); }
+    b.addEventListener("click",()=>{
+      localStorage.setItem("wedding-voice-lang",b.dataset.vlang);
+      document.querySelectorAll(".vlang").forEach(x=>x.classList.toggle("active",x===b));
+      if(window.__muted) return;
+      stop(); playedOnce=true; play();
+    });
+  });
   /* Try auto-play as soon as the link opens; if the browser blocks sound
      before a tap, it starts the moment the guest slides/taps to open. */
   setTimeout(() => { if (!playedOnce) play(); }, 800);
@@ -762,3 +812,86 @@ if ("serviceWorker" in navigator) {
     });
   });
 }
+
+/* ═══ Sound effects engine (all synthesized, copyright-free) ═══ */
+(function () {
+  window.__muted = localStorage.getItem("wedding-muted") === "1";
+  let ctx = null;
+  function ac() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume().catch(()=>{});
+    return ctx;
+  }
+  function tone(freq, dur, gainVal, type, when, slideTo) {
+    if (window.__muted) return;
+    const c = ac(), t = c.currentTime + (when || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gainVal, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noise(dur, gainVal, freq, when) {
+    if (window.__muted) return;
+    const c = ac(), t = c.currentTime + (when || 0);
+    const len = Math.max(1, c.sampleRate * dur);
+    const buf = c.createBuffer(1, len, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = c.createBufferSource(); src.buffer = buf;
+    const f = c.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq || 1200;
+    const g = c.createGain(); g.gain.setValueAtTime(gainVal, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(c.destination); src.start(t);
+  }
+  window.__sfx = {
+    shankh() { tone(174, 1.6, 0.10, "sawtooth", 0, 233); tone(349, 1.6, 0.05, "triangle", 0, 466); },
+    bells() { [1568, 2093, 2637, 2093].forEach((f, i) => tone(f, 0.9, 0.045, "sine", i * 0.22)); },
+    whoosh() { noise(0.9, 0.10, 700, 0.1); },
+    ting() { tone(2637, 0.7, 0.05, "sine", 0); tone(3520, 0.5, 0.03, "sine", 0.05); },
+    pop() { noise(0.18, 0.14, 900, 0); tone(520, 0.18, 0.05, "sine", 0, 880); },
+    chime() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.8, 0.05, "sine", i * 0.13)); },
+    tap() { tone(300, 0.10, 0.035, "sine", 0, 140); },
+    scratch() { noise(0.12, 0.045, 2600, 0); }
+  };
+  /* Master mute */
+  const muteBtn = document.getElementById("muteBtn");
+  function paintMute() {
+    if (!muteBtn) return;
+    muteBtn.querySelector("span").textContent = window.__muted ? "🔇" : "🔊";
+    muteBtn.setAttribute("aria-pressed", String(window.__muted));
+  }
+  paintMute();
+  if (muteBtn) muteBtn.addEventListener("click", () => {
+    window.__muted = !window.__muted;
+    localStorage.setItem("wedding-muted", window.__muted ? "1" : "0");
+    paintMute();
+    if (window.__muted) {
+      if (window.__stopVoice) { window.__musicAfterVoice = false; window.__stopVoice(); }
+      if (window.__setMusic) window.__setMusic(false);
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    }
+  });
+  /* Interactive sounds */
+  let lastScratch = 0;
+  const sc = document.getElementById("scratchCanvas");
+  if (sc) ["pointermove","touchmove"].forEach(ev => sc.addEventListener(ev, () => {
+    const now = Date.now(); if (now - lastScratch > 140) { lastScratch = now; window.__sfx.scratch(); }
+  }, { passive: true }));
+  const grid = document.getElementById("diyaGrid");
+  if (grid) grid.addEventListener("click", () => { window.__sfx.ting(); });
+  const form = document.getElementById("rsvpForm");
+  if (form) form.addEventListener("submit", () => { window.__sfx.chime(); window.__sfx.pop(); });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".btn, .vlang")) window.__sfx.tap();
+  });
+  /* Section mood: livelier music at celebrations */
+  const ev = document.getElementById("events");
+  if (ev && "IntersectionObserver" in window) {
+    new IntersectionObserver((en) => {
+      window.__musicMood = en[0].isIntersecting ? "fast" : "calm";
+    }, { threshold: 0.15 }).observe(ev);
+  }
+})();
