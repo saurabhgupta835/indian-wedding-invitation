@@ -596,7 +596,7 @@
   document.getElementById("copyInviteBtn")?.addEventListener("click", async () => {
     const guest = new URLSearchParams(location.search).get("to");
     const link = "https://sachinwedsmuskan.duckdns.org/" + (guest ? "?to=" + encodeURIComponent(guest) : "");
-    const msg = "🙏 ॥ श्री गणेशाय नमः ॥ 🙏\n\nWith the blessings of our elders, we joyfully invite you to the wedding of *Muskan & Sachin* 💍\n\n🌼 Shubh Haldi — Wed, 12 May 2027\n💒 Shubh Vivah — Thu, 13 May 2027\n🌸 Milan evam Vidai & Bahu Bhoj — Fri, 14 May 2027\n📍 Sachin's House, Tighra, Uttar Pradesh\n\nOpen your personal invitation 👇\n" + link + "\n\n#SachinWedsMuskan";
+    const msg = "🙏 ॥ श्री गणेशाय नमः ॥ 🙏\n\nWith the blessings of our elders, we joyfully invite you to the wedding of *Muskan & Sachin* 💍\n\n🌼 Shubh Haldi — Wed, 12 May 2027\n💒 Shubh Vivah — Thu, 13 May 2027\n🌸 Milan evam Vidai & Bahu Bhoj — Fri, 14 May 2027\n📍 Sachin's House, Baghua, Uttar Pradesh\n\nOpen your personal invitation 👇\n" + link + "\n\n#SachinWedsMuskan";
     const note = document.getElementById("copyInviteNote");
     try { await navigator.clipboard.writeText(msg); if (note) note.textContent = "Invite message copied — paste it on WhatsApp! 💌"; }
     catch (e) { if (note) note.textContent = msg; }
@@ -643,7 +643,7 @@
     x.fillText("Sachin", 540, 810);
     x.fillStyle = "#ffe9b0"; x.font = "52px Georgia";
     x.fillText("Thursday, 13 May 2027", 540, 950);
-    x.font = "42px Georgia"; x.fillText("Sachin's House · Tighra, Uttar Pradesh", 540, 1030);
+    x.font = "42px Georgia"; x.fillText("Sachin's House · Baghua, Uttar Pradesh", 540, 1030);
     x.font = "38px Georgia"; x.fillStyle = "#f2c230";
     x.fillText("sachinwedsmuskan.duckdns.org", 540, 1160);
     x.font = "40px Georgia"; x.fillText("#SachinWedsMuskan", 540, 1230);
@@ -660,7 +660,7 @@
     ev.forEach(([t, s, e], i) => {
       ics += "BEGIN:VEVENT\r\nUID:swm-" + i + "@sachinwedsmuskan\r\nDTSTAMP:20261228T000000Z\r\nDTSTART;TZID=Asia/Kolkata:" + s +
         "\r\nDTEND;TZID=Asia/Kolkata:" + e + "\r\nSUMMARY:" + t +
-        "\r\nLOCATION:Sachin's House\\, Tighra\\, Uttar Pradesh 272125\r\nDESCRIPTION:https://sachinwedsmuskan.duckdns.org/\r\nEND:VEVENT\r\n";
+        "\r\nLOCATION:Sachin's House\\, Baghua\\, Uttar Pradesh 272125\r\nDESCRIPTION:https://sachinwedsmuskan.duckdns.org/\r\nEND:VEVENT\r\n";
     });
     ics += "END:VCALENDAR";
     const a = document.createElement("a");

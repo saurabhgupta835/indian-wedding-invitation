@@ -10,7 +10,7 @@ window.WEDDING_CONFIG = {
   // Main wedding moment (used for the countdown). Keep the +05:30 offset for India.
   weddingDateTime: "2027-05-13T19:00:00+05:30",
   weddingDateLabel: "Thursday, 13 May 2027",
-  city: "Tighra, Uttar Pradesh",
+  city: "Baghua, Uttar Pradesh",
 
   brideParents: "her loving family",
   groomParents: "Mrs. Pooja & Mr. Harishchandra Chauthi Gupta",
@@ -22,7 +22,7 @@ window.WEDDING_CONFIG = {
   whatsappNumber: "918354886311",
 
   venueName: "Sachin's House",
-  venueAddress: "Sachin's House, Tighra, Uttar Pradesh 272125",
+  venueAddress: "Sachin's House, Baghua, Uttar Pradesh 272125",
   mapsQuery: "",
   mapsUrl: "https://maps.app.goo.gl/V341w9hrj1uRccVi8",
 
@@ -32,7 +32,7 @@ window.WEDDING_CONFIG = {
       icon: "haldi",
       dateLabel: "Wednesday, 12 May 2027",
       time: "Time to be announced",
-      venue: "Sachin's House, Tighra",
+      venue: "Sachin's House, Baghua",
       dressCode: "Yellow & white",
       dressColors: ["#f2c230","#f7e08a","#ffffff"],
       note: "Haldi, marigolds and blessings",
@@ -44,7 +44,7 @@ window.WEDDING_CONFIG = {
       icon: "wedding",
       dateLabel: "Thursday, 13 May 2027",
       time: "Time to be announced",
-      venue: "Sachin's House, Tighra",
+      venue: "Sachin's House, Baghua",
       dressCode: "Traditional festive",
       dressColors: ["#9d1b2e","#c9973f","#5c0e14"],
       note: "Jaimala, pheras and dinner",
@@ -56,7 +56,7 @@ window.WEDDING_CONFIG = {
       icon: "mehendi",
       dateLabel: "Friday, 14 May 2027",
       time: "Time to be announced",
-      venue: "Sachin's House, Tighra",
+      venue: "Sachin's House, Baghua",
       dressCode: "Traditional festive",
       dressColors: ["#2e7d4f","#e9c46a","#9d1b2e"],
       note: "Milan and vidai blessings",
@@ -68,7 +68,7 @@ window.WEDDING_CONFIG = {
       icon: "sangeet",
       dateLabel: "Friday, 14 May 2027",
       time: "Time to be announced",
-      venue: "Sachin's House, Tighra",
+      venue: "Sachin's House, Baghua",
       dressCode: "Festive",
       dressColors: ["#c1273f","#e9c46a","#7b2d8b"],
       note: "Bahu bhoj — feast and blessings",
@@ -94,7 +94,7 @@ window.WEDDING_CONFIG = {
   // Seed wishes shown on the wishes wall (guests can add their own)
   wishes: [
     { name: "Priya & Kabir", message: "Counting days! Can't wait for the haldi and vivah. 💃" },
-    { name: "Sharma Family", message: "Heartiest congratulations to both families. See you in Tighra!" },
+    { name: "Sharma Family", message: "Heartiest congratulations to both families. See you in Baghua!" },
     { name: "Aunty Meena", message: "May your life together be as sweet as the mithai. Blessings always. 🙏" },
   ],
 
