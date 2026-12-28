@@ -668,3 +668,35 @@
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.click();
   });
 })();
+
+/* ═══ V7: guest link generator, outfit spinner, fireworks on open ═══ */
+(function () {
+  document.getElementById("guestLinkBtn")?.addEventListener("click", async () => {
+    const name = document.getElementById("guestNameInput")?.value.trim();
+    const note = document.getElementById("guestLinkNote");
+    if (!name) { if (note) note.textContent = "Type the guest / family name first."; return; }
+    const link = "https://sachinwedsmuskan.duckdns.org/?to=" + encodeURIComponent(name).replace(/%20/g, "+");
+    try { await navigator.clipboard.writeText(link); if (note) note.textContent = "Copied! Send it to " + name + " 💌"; }
+    catch (e) { if (note) note.textContent = link; }
+  });
+  const outfits = [
+    ["🟡 Haldi Yellow", "perfect for Shubh Haldi"], ["🔴 Bridal Red", "classic shaadi glow"],
+    ["🟢 Mehndi Green", "fresh and festive"], ["🟣 Royal Purple", "made for Bahu Bhoj evening"],
+    ["🔵 Midnight Blue", "baraat-night ready"], ["🩷 Rani Pink", "full desi diva energy"],
+    ["🟠 Marigold Orange", "genda phool vibes"], ["⚪ Ivory & Gold", "quiet luxury, elder-approved"]];
+  document.getElementById("outfitBtn")?.addEventListener("click", () => {
+    const el = document.getElementById("outfitResult"); if (!el) return;
+    let i = 0;
+    const spin = setInterval(() => {
+      const o = outfits[Math.floor(Math.random() * outfits.length)];
+      el.textContent = o[0];
+      if (++i > 12) { clearInterval(spin); el.textContent = o[0] + " — " + o[1] + " ✨";
+        if (window.__burstPetals) window.__burstPetals(30); }
+    }, 90);
+  });
+  // fireworks when invitation opens
+  const openBtn = document.getElementById("openBtn");
+  openBtn?.addEventListener("click", () => {
+    setTimeout(() => { if (window.__burstPetals) { window.__burstPetals(70); setTimeout(() => window.__burstPetals(70), 450); } }, 650);
+  });
+})();

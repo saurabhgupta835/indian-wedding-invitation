@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><radialGradient id="g" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#c1273f"/><stop offset="1" stop-color="#7a1020"/></radialGradient></defs>
+<rect width="512" height="512" rx="90" fill="url(#g)"/>
+<text x="256" y="310" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="170" fill="#ffe9b0">M<tspan fill="#f2c230" font-size="100">♥</tspan>S</text>
+</svg>

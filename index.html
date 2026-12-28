@@ -9,11 +9,17 @@
 <meta property="og:title" content="Muskan & Sachin — Wedding Invitation" />
 <meta property="og:description" content="Thursday, 13 May 2027 · Tighra. Slide to unfold our invitation." />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://sachinwedsmuskan.duckdns.org/" />
+<meta property="og:image" content="https://sachinwedsmuskan.duckdns.org/og.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#9d1b2e" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon.svg" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%235c0e14'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23e9c46a' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228g" />
+<link rel="stylesheet" href="styles.css?v=20261228h" />
 </head>
 <body>
 
@@ -196,6 +202,12 @@
       <div class="diya-grid" id="diyaGrid"></div>
       <p class="dhol-count"><strong id="diyaCount">0</strong> diyas lit with love</p>
     </div>
+    <div class="dhol-box">
+      <p class="dhol-title">👗 Kya Pehnein? Outfit Spinner</p>
+      <p class="dhol-sub">Confused what colour to wear? Spin!</p>
+      <p class="outfit-result" id="outfitResult">🎨</p>
+      <button class="btn btn-ghost" id="outfitBtn" type="button">Spin my outfit colour</button>
+    </div>
     <button class="btn" id="bandBtn" type="button">🎺 Baraat Band Bajao!</button>
   </section>
 
@@ -276,6 +288,12 @@
       <p class="dhol-sub">Scan to open the invitation</p>
       <button class="btn btn-ghost" id="downloadCardBtn" type="button">Download Save-the-Date card</button>
       <button class="btn btn-ghost" id="allCalendarBtn" type="button">Add all functions to calendar</button>
+      <div class="guest-gen">
+        <p class="dhol-title">💌 Personalised guest link</p>
+        <input type="text" id="guestNameInput" placeholder="e.g. Sharma Family" autocomplete="off" />
+        <button class="btn btn-ghost" id="guestLinkBtn" type="button">Copy link for this guest</button>
+        <p class="rsvp-note" id="guestLinkNote" role="status"></p>
+      </div>
       <button class="btn" id="copyInviteBtn" type="button">Copy WhatsApp invite message</button>
       <p class="rsvp-note" id="copyInviteNote" role="status"></p>
     </div>
@@ -306,7 +324,7 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261228g"></script>
-<script src="script.js?v=20261228g"></script>
+<script src="config.js?v=20261228h"></script>
+<script src="script.js?v=20261228h"></script>
 </body>
 </html>
