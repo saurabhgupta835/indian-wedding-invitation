@@ -818,3 +818,12 @@ body.night .section-title{color:var(--royal-gold2);}
 .hero-line{max-width:640px;}
 .mandap-drape{opacity:.55;}
 @media(min-width:1024px){.hero-names{font-size:5.4rem!important;}}
+.hero{padding:4.2rem 1.2rem 7rem!important;gap:.15rem;}
+.hero .shloka{font-size:.82rem;margin:.1rem 0;}
+.hero .ganesh{font-size:1.6rem;line-height:1;}
+.hero-names span{display:inline;}
+.hero-names{font-size:clamp(2.6rem,9vw,4.6rem)!important;}
+.hero .baraat,.hero .scroll-hint{display:none;}
+.hero .hero-diyas{margin:.3rem 0;}
+.voice-btn{margin-top:.5rem;}
+@media(max-height:820px){.hero .shloka,.hero .ganesh{display:none;}.hero{padding-top:3.2rem!important;}}
