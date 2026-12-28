@@ -905,3 +905,38 @@ body.opened .drape-r{transform:scaleX(-1) translateX(-46%)!important;}
 .canva-posters figcaption{margin:.45rem 0;font-weight:600;}
 .cover{background-size:cover!important;background-position:center!important;}
 .hero{background-repeat:no-repeat!important;}
+
+/* ═══ Polish upgrades ═══ */
+.section-title{position:relative;padding-bottom:.7rem;letter-spacing:.02em;}
+.section-title::after{content:"❦";position:absolute;left:50%;bottom:-.35rem;transform:translateX(-50%);color:#b8860b;font-size:1rem;background:transparent;}
+.section-title::before{content:"";position:absolute;left:50%;bottom:.18rem;width:0;height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);transform:translateX(-50%);transition:width 1.2s ease;}
+.section.visible .section-title::before,.reveal.visible .section-title::before{width:min(260px,70%);}
+.event-card,.family-card{position:relative;}
+.event-card::before,.family-card::before{content:"✦";position:absolute;top:10px;left:14px;color:#b8860b;font-size:1.1rem;}
+.event-card::after,.family-card::after{content:"✦";position:absolute;top:10px;right:14px;color:#b8860b;font-size:1.1rem;}
+.hero-names{animation:goldShine 4.5s linear infinite,heroGlow 3.4s ease-in-out infinite;}
+@keyframes heroGlow{0%,100%{filter:drop-shadow(0 2px 10px rgba(0,0,0,.45));}50%{filter:drop-shadow(0 2px 26px rgba(212,175,55,.85));}}
+.diya{position:relative;}
+.diya::after{content:"";position:absolute;left:50%;top:-9px;width:9px;height:15px;background:radial-gradient(circle at 50% 75%,#fff3b0,#ffb703 55%,#fb8500);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform:translateX(-50%);transform-origin:bottom center;animation:flameDance .55s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px rgba(255,170,0,.95));}
+@keyframes flameDance{from{transform:translateX(-54%) rotate(-5deg) scaleY(.92);}to{transform:translateX(-46%) rotate(5deg) scaleY(1.12);}}
+.count-box{position:relative;}
+.count-box::before{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px dashed rgba(212,175,55,.65);animation:ringSpin 14s linear infinite;pointer-events:none;}
+@keyframes ringSpin{to{transform:rotate(360deg);}}
+.btn{position:relative;overflow:hidden;}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,233,176,.55);transform:scale(0);animation:rippleGo .65s ease-out forwards;pointer-events:none;}
+@keyframes rippleGo{to{transform:scale(4);opacity:0;}}
+.mini-header{position:fixed;top:10px;left:50%;transform:translate(-50%,-80px);z-index:96;background:rgba(74,8,16,.92);color:#ffe9b0;border:1.5px solid #d4af37;border-radius:999px;padding:.45rem 1.1rem;font-weight:700;letter-spacing:.03em;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .45s ease;white-space:nowrap;font-size:.92rem;}
+.mini-header.show{transform:translate(-50%,0);}
+.back-top{position:fixed;right:16px;bottom:248px;z-index:95;width:46px;height:46px;border-radius:50%;border:2px solid #d4af37;background:#7a1f2b;font-size:20px;opacity:0;pointer-events:none;transition:opacity .35s ease;box-shadow:0 8px 22px rgba(0,0,0,.35);}
+.back-top.show{opacity:1;pointer-events:auto;}
+.section-dots{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:94;display:flex;flex-direction:column;gap:9px;}
+.section-dots button{width:9px;height:9px;border-radius:50%;border:1.5px solid #b8860b;background:transparent;padding:0;cursor:pointer;}
+.section-dots button.active{background:#d4af37;transform:scale(1.45);}
+.progress-diya{position:fixed;top:2px;left:0;z-index:130;font-size:17px;pointer-events:none;transform:translateX(-50%);filter:drop-shadow(0 0 6px rgba(255,170,0,.9));}
+.wax-seal{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(3) rotate(-18deg);z-index:140;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#c0392b,#7a1f2b 70%);color:#ffe9b0;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:800;border:3px solid rgba(255,233,176,.5);box-shadow:0 18px 44px rgba(0,0,0,.45);opacity:0;pointer-events:none;}
+.wax-seal.stamp{animation:sealStamp 1.7s ease forwards;}
+@keyframes sealStamp{0%{opacity:0;transform:translate(-50%,-50%) scale(3) rotate(-18deg);}28%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-8deg);}78%{opacity:1;}100%{opacity:0;transform:translate(-50%,-58%) scale(1.04) rotate(-8deg);}}
+.marigold-drop{position:fixed;top:-24px;z-index:118;pointer-events:none;animation:marigoldFall linear forwards;}
+@keyframes marigoldFall{to{transform:translateY(105vh) rotate(300deg);opacity:.15;}}
+@media(max-width:640px){.section-dots{display:none;}.mini-header{font-size:.82rem;}}
+@media (prefers-reduced-motion:reduce){.diya::after,.count-box::before,.hero-names{animation:none!important;}}

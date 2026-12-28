@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z19"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z20"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1257,7 +1257,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z19"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z20"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1304,7 +1304,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z19"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z20"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1323,4 +1323,68 @@ if ("serviceWorker" in navigator) {
   };
   const oldIsOn=window.__musicIsOn;
   window.__musicIsOn=()=>!!(audio&&!audio.paused)||!!(oldIsOn&&oldIsOn());
+})();
+
+/* ═══ Polish upgrades ═══ */
+(function(){
+  /* Dark royal default only when guest has not chosen a theme */
+  if(!localStorage.getItem("wedding-theme")) document.body.classList.add("night");
+  /* Sticky mini header */
+  const mh=document.createElement("div"); mh.className="mini-header";
+  mh.textContent="Muskan ♥ Sachin · 13 May 2027"; document.body.appendChild(mh);
+  /* Back to top diya */
+  const bt=document.createElement("button"); bt.className="back-top"; bt.type="button";
+  bt.textContent="🪔"; bt.setAttribute("aria-label","Upar jayein"); document.body.appendChild(bt);
+  bt.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+  /* Progress diya */
+  const pd=document.createElement("div"); pd.className="progress-diya"; pd.textContent="🪔";
+  pd.setAttribute("aria-hidden","true"); document.body.appendChild(pd);
+  /* Section dots */
+  const secs=[...document.querySelectorAll("section[id]")].slice(0,9);
+  const dots=document.createElement("div"); dots.className="section-dots";
+  secs.forEach(sec=>{
+    const b=document.createElement("button"); b.type="button";
+    b.setAttribute("aria-label",sec.id);
+    b.addEventListener("click",()=>sec.scrollIntoView({behavior:"smooth"}));
+    dots.appendChild(b);
+  });
+  document.body.appendChild(dots);
+  addEventListener("scroll",()=>{
+    mh.classList.toggle("show",scrollY>innerHeight*.85);
+    bt.classList.toggle("show",scrollY>innerHeight*1.4);
+    const max=document.documentElement.scrollHeight-innerHeight;
+    pd.style.left=(max>0?(scrollY/max)*100:0)+"%";
+    let current=0;
+    secs.forEach((sec,i)=>{ if(sec.getBoundingClientRect().top<innerHeight*.45) current=i; });
+    [...dots.children].forEach((d,i)=>d.classList.toggle("active",i===current));
+  },{passive:true});
+  /* Button ripple */
+  document.addEventListener("pointerdown",e=>{
+    const btn=e.target.closest(".btn,button"); if(!btn) return;
+    const r=btn.getBoundingClientRect(), s=Math.max(r.width,r.height);
+    const rip=document.createElement("span"); rip.className="ripple";
+    rip.style.width=rip.style.height=s+"px";
+    rip.style.left=(e.clientX-r.left-s/2)+"px"; rip.style.top=(e.clientY-r.top-s/2)+"px";
+    btn.appendChild(rip); setTimeout(()=>rip.remove(),700);
+  },{passive:true});
+  /* Wax seal on RSVP submit */
+  const seal=document.createElement("div"); seal.className="wax-seal"; seal.textContent="M ♥ S";
+  document.body.appendChild(seal);
+  const form=document.getElementById("rsvpForm");
+  if(form) form.addEventListener("submit",()=>{
+    seal.classList.remove("stamp"); void seal.offsetWidth; seal.classList.add("stamp");
+  });
+  /* Marigold rain on Haldi card tap */
+  document.addEventListener("click",e=>{
+    const card=e.target.closest(".event-card"); if(!card) return;
+    if(!/haldi/i.test(card.textContent)) return;
+    for(let i=0;i<34;i++){
+      const f=document.createElement("span"); f.className="marigold-drop";
+      f.textContent=["🌼","🏵️","🌻"][i%3];
+      f.style.left=Math.random()*100+"vw";
+      f.style.fontSize=(15+Math.random()*16)+"px";
+      f.style.animationDuration=(2.4+Math.random()*2.2)+"s";
+      document.body.appendChild(f); setTimeout(()=>f.remove(),5000);
+    }
+  });
 })();
