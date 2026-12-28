@@ -904,3 +904,4 @@ body.opened .drape-r{transform:scaleX(-1) translateX(-46%)!important;}
 .canva-posters img{width:100%;border-radius:16px;border:2px solid #d4af37;box-shadow:0 12px 30px rgba(74,8,16,.25);}
 .canva-posters figcaption{margin:.45rem 0;font-weight:600;}
 .cover{background-size:cover!important;background-position:center!important;}
+.hero{background-repeat:no-repeat!important;}
