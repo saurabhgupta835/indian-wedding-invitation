@@ -895,3 +895,161 @@ if ("serviceWorker" in navigator) {
     }, { threshold: 0.15 }).observe(ev);
   }
 })();
+
+/* ═══ Share Hub: status, story, posters, captions, badges ═══ */
+(function () {
+  const SITE = "https://sachinwedsmuskan.duckdns.org/";
+  const guest = new URLSearchParams(location.search).get("to");
+  const myLink = guest ? SITE + "?to=" + encodeURIComponent(guest).replace(/%20/g, "+") : SITE;
+  const note = (t) => { const n = document.getElementById("shareNote"); if (n) n.textContent = t; };
+  function daysLeft() {
+    const d = Math.ceil((new Date("2027-05-13T19:00:00+05:30") - Date.now()) / 86400000);
+    return Math.max(0, d);
+  }
+  function makeCanvas(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+  function poster(opts) {
+    const { title, sub, lines, bg, accent } = opts;
+    const c = makeCanvas(1080, 1920), x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, 1920);
+    g.addColorStop(0, bg || "#5c0e14"); g.addColorStop(1, "#2b060a");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+    x.strokeStyle = accent || "#d4af37"; x.lineWidth = 6;
+    x.strokeRect(48, 48, 984, 1824);
+    x.textAlign = "center"; x.fillStyle = "#f3d27a";
+    x.font = "64px Georgia, serif"; x.fillText("॥ श्री गणेशाय नमः ॥", 540, 210);
+    x.font = "110px Georgia, serif"; x.fillStyle = "#fff8ec";
+    wrap(x, title, 540, 430, 900, 125);
+    x.font = "58px Georgia, serif"; x.fillStyle = "#f3d27a";
+    x.fillText(sub || "", 540, 760);
+    x.font = "52px Georgia, serif"; x.fillStyle = "#fff8ec";
+    (lines || []).forEach((l, i) => x.fillText(l, 540, 920 + i * 86));
+    x.font = "46px Georgia, serif"; x.fillStyle = "#f3d27a";
+    x.fillText("#SachinWedsMuskan", 540, 1620);
+    x.font = "40px Georgia, serif"; x.fillStyle = "#fff8ec";
+    x.fillText("sachinwedsmuskan.duckdns.org", 540, 1720);
+    return c;
+  }
+  function wrap(x, text, cx, y, maxW, lh) {
+    const words = text.split(" "); let line = "", yy = y;
+    words.forEach((w) => {
+      if (x.measureText(line + w).width > maxW && line) { x.fillText(line.trim(), cx, yy); yy += lh; line = ""; }
+      line += w + " ";
+    });
+    x.fillText(line.trim(), cx, yy);
+  }
+  function download(canvas, name) {
+    canvas.toBlob((b) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(b); a.download = name; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      note("Downloaded! Now put it on your Status / Story.");
+    }, "image/png");
+  }
+  async function shareCanvas(canvas, name, text) {
+    return new Promise((res) => canvas.toBlob(async (b) => {
+      const file = new File([b], name, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], text: text || "", title: "Muskan & Sachin Wedding" }); note("Choose WhatsApp → My Status."); res(true); return; }
+        catch (e) { if (e && e.name === "AbortError") { res(false); return; } }
+      }
+      download(canvas, name); res(false);
+    }, "image/png"));
+  }
+  const mainPoster = () => poster({
+    title: "Muskan & Sachin", sub: "Shubh Vivah",
+    lines: ["Thursday, 13 May 2027", "Sachin's House, Baghua", "Uttar Pradesh", "", daysLeft() + " days to go!"]
+  });
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+
+  on("waStatusBtn", () => shareCanvas(mainPoster(), "muskan-sachin-status.png",
+    "Muskan & Sachin · 13 May 2027 · Baghua\n" + myLink + "\n#SachinWedsMuskan"));
+  on("waShareBtn", () => {
+    const msg = "🙏 सादर निमंत्रण 🙏\nMuskan & Sachin ke Shubh Vivah mein aap sabhi aamantrit hain.\n📅 12–14 May 2027 · Baghua, UP\n👉 " + myLink + "\n#SachinWedsMuskan";
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
+  });
+  on("storyBtn", () => shareCanvas(mainPoster(), "muskan-sachin-story.png", "#SachinWedsMuskan " + myLink));
+  on("countPosterBtn", () => download(poster({
+    title: daysLeft() + " Days To Go!", sub: "Muskan ♥ Sachin",
+    lines: ["Shubh Vivah", "Thursday, 13 May 2027", "Baghua, Uttar Pradesh"]
+  }), "countdown-poster.png"));
+  document.querySelectorAll(".fn-poster").forEach((b) => b.addEventListener("click", () => {
+    const [name, date, color] = b.dataset.fn.split("|");
+    download(poster({ title: name, sub: "Muskan & Sachin", bg: color,
+      lines: [date, "Sachin's House, Baghua", "Uttar Pradesh"] }), name.replace(/\s+/g, "-").toLowerCase() + "-poster.png");
+  }));
+  on("dpFrameBtn", () => {
+    const c = makeCanvas(1080, 1080), x = c.getContext("2d");
+    x.clearRect(0, 0, 1080, 1080);
+    x.beginPath(); x.arc(540, 540, 500, 0, Math.PI * 2);
+    x.lineWidth = 90; x.strokeStyle = "#7a1f1f"; x.stroke();
+    x.beginPath(); x.arc(540, 540, 448, 0, Math.PI * 2);
+    x.lineWidth = 8; x.strokeStyle = "#d4af37"; x.stroke();
+    x.textAlign = "center"; x.fillStyle = "#ffe9b0";
+    x.font = "bold 64px Georgia, serif";
+    x.fillText("Muskan ♥ Sachin", 540, 1010);
+    x.font = "44px Georgia, serif"; x.fillText("13 · 05 · 2027", 540, 120);
+    download(c, "dp-frame.png");
+    note("DP frame downloaded — put your photo behind it in any photo editor.");
+  });
+  on("badgeBtn", () => download(poster({
+    title: "I Am Coming!", sub: "Muskan ♥ Sachin",
+    lines: ["13 May 2027", "Baghua, Uttar Pradesh", "", "See you at the shaadi!"]
+  }), "i-am-coming-badge.png"));
+  on("qrPosterBtn", () => {
+    const c = poster({ title: "Scan & Open", sub: "Wedding Invitation",
+      lines: ["Muskan & Sachin", "13 May 2027 · Baghua"] });
+    const img = new Image(); img.crossOrigin = "anonymous";
+    img.onload = () => { c.getContext("2d").drawImage(img, 340, 1080, 400, 400); download(c, "qr-poster.png"); };
+    img.onerror = () => download(c, "qr-poster.png");
+    img.src = "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&color=5c0e14&bgcolor=fff8ec&data=" + encodeURIComponent(SITE);
+  });
+  on("teamCardBtn", () => {
+    let m = 128, s = 121;
+    try { const t = JSON.parse(localStorage.getItem("wedding-team") || "{}"); if (t.m) m = t.m; if (t.s) s = t.s; } catch (e) {}
+    download(poster({ title: "Team Muskan vs Team Sachin", sub: m + " ♥ " + s,
+      lines: ["Who will win?", "Vote on the invitation!", "13 May 2027 · Baghua"] }), "team-result.png");
+  });
+  on("wishCardBtn", () => download(poster({
+    title: "Best Wishes!", sub: "Muskan ♥ Sachin",
+    lines: ["May your life together", "be full of love,", "laughter and blessings.", "", "13 May 2027 · Baghua"]
+  }), "wishes-card.png"));
+  on("vcardBtn", () => {
+    const v = "BEGIN:VCARD\nVERSION:3.0\nFN:Sachin Gupta (Wedding)\nTEL;TYPE=CELL:+918354886311\nADR:;;Sachin's House, Baghua;Uttar Pradesh;;272125;India\nURL:" + SITE + "\nEND:VCARD";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" }));
+    a.download = "sachin-wedding-contact.vcf"; a.click();
+    note("Contact card downloaded.");
+  });
+  async function copyText(t, msg) {
+    try { await navigator.clipboard.writeText(t); note(msg); }
+    catch (e) { note(t); }
+  }
+  on("captionHiBtn", () => copyText("🙏 मुस्कान ♥ सचिन 🙏\nशुभ विवाह 13 मई 2027, बघुआ (UP)\nनिमंत्रण देखें 👉 " + myLink + "\n#SachinWedsMuskan #Shaadi", "Hindi caption copied!"));
+  on("captionEnBtn", () => copyText("Muskan ♥ Sachin\n13 May 2027 · Baghua, UP\nOpen the invitation 👉 " + myLink + "\n#SachinWedsMuskan #IndianWedding", "English caption copied!"));
+  on("groupMsgBtn", () => copyText("🙏 Namaskar parivaar 🙏\nBado ke aashirwad se Muskan aur Sachin ka Shubh Vivah 13 May 2027 ko Baghua mein hai. Haldi 12 May, Vidai aur Bahu Bhoj 14 May.\nDigital nimantran yahan dekhen, voice bhi sun sakte hain 👉 " + myLink + "\nKripya padharkar aashirwad dein. 🙏", "Family group message copied!"));
+  on("copyLinkBtn", () => copyText(myLink, "Link copied!"));
+  const enc = encodeURIComponent;
+  const tg = document.getElementById("tgShare"), fb = document.getElementById("fbShare"), xx = document.getElementById("xShare");
+  if (tg) tg.href = "https://t.me/share/url?url=" + enc(myLink) + "&text=" + enc("Muskan & Sachin Wedding Invitation · 13 May 2027 · Baghua");
+  if (fb) fb.href = "https://www.facebook.com/sharer/sharer.php?u=" + enc(myLink);
+  if (xx) xx.href = "https://twitter.com/intent/tweet?text=" + enc("Muskan ♥ Sachin · 13 May 2027 · Baghua #SachinWedsMuskan") + "&url=" + enc(myLink);
+  /* Guest photos: preview + share from guest's own phone */
+  const gpBtn = document.getElementById("guestPhotosBtn"), gpIn = document.getElementById("guestPhotos"), gpGrid = document.getElementById("guestPhotoGrid");
+  if (gpBtn && gpIn) {
+    gpBtn.addEventListener("click", () => gpIn.click());
+    gpIn.addEventListener("change", () => {
+      [...gpIn.files].slice(0, 12).forEach((f) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(f); img.alt = "Guest shaadi photo";
+        img.title = "Tap to share";
+        img.addEventListener("click", async () => {
+          if (navigator.canShare && navigator.canShare({ files: [f] })) {
+            try { await navigator.share({ files: [f], text: "#SachinWedsMuskan" }); } catch (e) {}
+          }
+        });
+        gpGrid.appendChild(img);
+      });
+      note("Photos added! Tap any photo to share it.");
+    });
+  }
+})();

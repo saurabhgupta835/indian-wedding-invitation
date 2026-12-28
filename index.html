@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228v" />
+<link rel="stylesheet" href="styles.css?v=20261228w" />
 </head>
 <body>
 
@@ -282,6 +282,50 @@
     </div>
   </section>
 
+  <!-- ══════════ SHARE HUB ══════════ -->
+  <section class="section reveal" id="shareHub">
+    <p class="eyebrow">Share the khushi</p>
+    <h3 class="section-title">📲 Share &amp; Status</h3>
+    <p class="section-text">Put it on WhatsApp Status, Instagram Story, or send to family — one tap.</p>
+    <div class="share-grid">
+      <button class="btn" id="waStatusBtn" type="button">💬 WhatsApp Status</button>
+      <button class="btn" id="waShareBtn" type="button">📩 Send on WhatsApp</button>
+      <button class="btn btn-ghost" id="storyBtn" type="button">📸 Instagram Story image</button>
+      <button class="btn btn-ghost" id="countPosterBtn" type="button">🗓️ Countdown poster</button>
+      <button class="btn btn-ghost" id="dpFrameBtn" type="button">⭕ DP frame</button>
+      <button class="btn btn-ghost" id="badgeBtn" type="button">✅ "I am coming" badge</button>
+      <button class="btn btn-ghost" id="qrPosterBtn" type="button">🖨️ QR poster</button>
+      <button class="btn btn-ghost" id="teamCardBtn" type="button">🏆 Team result card</button>
+      <button class="btn btn-ghost" id="wishCardBtn" type="button">💌 Wishes card</button>
+      <button class="btn btn-ghost" id="vcardBtn" type="button">👤 Save contact</button>
+    </div>
+    <p class="dhol-title" style="margin-top:1.2rem">🎉 Function posters for Status</p>
+    <div class="share-grid">
+      <button class="btn btn-ghost fn-poster" data-fn="Shubh Haldi|Wednesday, 12 May 2027|#e8a812" type="button">🌼 Haldi poster</button>
+      <button class="btn btn-ghost fn-poster" data-fn="Shubh Vivah|Thursday, 13 May 2027|#8e1220" type="button">💍 Vivah poster</button>
+      <button class="btn btn-ghost fn-poster" data-fn="Milan evam Vidai|Friday, 14 May 2027|#0d7a6f" type="button">🙏 Vidai poster</button>
+      <button class="btn btn-ghost fn-poster" data-fn="Bahu Bhoj|Friday, 14 May 2027|#6d28a8" type="button">🍽️ Bahu Bhoj poster</button>
+    </div>
+    <p class="dhol-title" style="margin-top:1.2rem">✍️ Ready captions</p>
+    <div class="share-grid">
+      <button class="btn btn-ghost" id="captionHiBtn" type="button">Copy Hindi caption</button>
+      <button class="btn btn-ghost" id="captionEnBtn" type="button">Copy English caption</button>
+      <button class="btn btn-ghost" id="groupMsgBtn" type="button">Copy family group message</button>
+    </div>
+    <div class="share-grid" style="margin-top:.8rem">
+      <a class="btn btn-ghost" id="tgShare" target="_blank" rel="noopener">✈️ Telegram</a>
+      <a class="btn btn-ghost" id="fbShare" target="_blank" rel="noopener">📘 Facebook</a>
+      <a class="btn btn-ghost" id="xShare" target="_blank" rel="noopener">𝕏 Post</a>
+      <button class="btn btn-ghost" id="copyLinkBtn" type="button">🔗 Copy link</button>
+    </div>
+    <p class="dhol-title" style="margin-top:1.2rem">📷 Your shaadi photos</p>
+    <p class="section-text">Add your photos here and share them with family.</p>
+    <input type="file" id="guestPhotos" accept="image/*" multiple hidden />
+    <button class="btn btn-ghost" id="guestPhotosBtn" type="button">Add my photos</button>
+    <div id="guestPhotoGrid" class="guest-photo-grid"></div>
+    <p class="rsvp-note" id="shareNote" role="status"></p>
+  </section>
+
   <!-- ══════════ THANK YOU ══════════ -->
   <section class="section thankyou reveal">
     <div class="divider" aria-hidden="true"><span></span>❦<span></span></div>
@@ -332,8 +376,8 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261228v"></script>
-<script src="voice.js?v=20261228v"></script>
-<script src="script.js?v=20261228v"></script>
+<script src="config.js?v=20261228w"></script>
+<script src="voice.js?v=20261228w"></script>
+<script src="script.js?v=20261228w"></script>
 </body>
 </html>
