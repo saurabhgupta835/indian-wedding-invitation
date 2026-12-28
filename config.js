@@ -82,18 +82,18 @@ window.WEDDING_CONFIG = {
   upiId: "guptasaurabh98765-2@oksbi",
   upiName: "Sachin & Muskan",
 
-  // Love-story timeline
+  // Rishta timeline (arranged marriage, family blessings)
   story: [
-    { year: "2021", title: "First hello", text: "A crowded bookshop, one last copy of the same novel, and a conversation that refused to end." },
-    { year: "2022", title: "Chai & long talks", text: "Monsoon evenings, cutting chai, and discovering we laughed at exactly the same things." },
-    { year: "2024", title: "Families meet", text: "Two families, one big lunch, and blessings all around — the rishta was pakka." },
-    { year: "2026", title: "The proposal", text: "Under a sky full of diyas, Sachin asked. Muskan said yes before he finished the question." },
-    { year: "2027", title: "Forever begins", text: "Now we count the days until we celebrate with everyone we love. That includes you." },
+    { year: "🙏", title: "Rishta aaya", text: "Bado ke aashirwad aur parivaar ki marzi se Muskan aur Sachin ka rishta tay hua." },
+    { year: "🏠", title: "Parivaar mile", text: "Dono parivaar mile, baatcheet hui, aur khushi-khushi rishta pakka ho gaya." },
+    { year: "💍", title: "Rishta pakka", text: "Parivaar ke aashirwad ke saath shubh muhurat nikala gaya — 13 May 2027." },
+    { year: "🎉", title: "Shaadi ki taiyaari", text: "Haldi, Vivah, Milan-Vidai aur Bahu Bhoj — teen din ka utsav Baghua mein." },
+    { year: "❤️", title: "Nayi shuruaat", text: "Aapke aashirwad ke saath Muskan aur Sachin apne naye jeevan ki shuruaat karenge." },
   ],
 
   // Seed wishes shown on the wishes wall (guests can add their own)
   wishes: [
-    { name: "Priya & Kabir", message: "Counting days! Can't wait for the haldi and vivah. 💃" },
+    { name: "Priya & Kabir", message: "Shaadi ki taiyaari 🎉! Can't wait for the haldi and vivah. 💃" },
     { name: "Sharma Family", message: "Heartiest congratulations to both families. See you in Baghua!" },
     { name: "Aunty Meena", message: "May your life together be as sweet as the mithai. Blessings always. 🙏" },
   ],
@@ -101,11 +101,11 @@ window.WEDDING_CONFIG = {
   // Replace `image` with your own photo paths, e.g. "photos/1.jpg".
   // Leave image empty to show the illustrated placeholder card.
   memories: [
-    { caption: "The first hello", image: "", tone: "rose" },
-    { caption: "Chai & long talks", image: "", tone: "gold" },
-    { caption: "The proposal", image: "", tone: "maroon" },
-    { caption: "Families meet", image: "", tone: "green" },
-    { caption: "Engaged", image: "", tone: "peach" },
-    { caption: "Counting days", image: "", tone: "plum" },
+    { caption: "Rishta aaya 🙏", image: "", tone: "rose" },
+    { caption: "Parivaar ki mulakat 🏠", image: "", tone: "gold" },
+    { caption: "Rishta pakka 💍", image: "", tone: "maroon" },
+    { caption: "Bado ka aashirwad 🙏", image: "", tone: "green" },
+    { caption: "Shubh muhurat ✨", image: "", tone: "peach" },
+    { caption: "Shaadi ki taiyaari 🎉", image: "", tone: "plum" },
   ],
 };
