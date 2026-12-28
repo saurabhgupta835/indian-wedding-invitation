@@ -602,3 +602,69 @@
     catch (e) { if (note) note.textContent = msg; }
   });
 })();
+
+/* ═══ V6: diya blessings, save-date card, all-functions calendar ═══ */
+(function () {
+  const grid = document.getElementById("diyaGrid"), dc = document.getElementById("diyaCount");
+  if (grid) {
+    let lit = JSON.parse(localStorage.getItem("wedding-diyas") || "[]");
+    for (let i = 0; i < 24; i++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = "🪔"; b.setAttribute("aria-label", "Light diya " + (i + 1));
+      if (lit.includes(i)) b.classList.add("lit");
+      b.addEventListener("click", () => {
+        b.classList.toggle("lit");
+        lit = [...grid.querySelectorAll(".lit")].map((x) => [...grid.children].indexOf(x));
+        localStorage.setItem("wedding-diyas", JSON.stringify(lit));
+        if (dc) dc.textContent = lit.length;
+        if (lit.length === 24 && window.__burstPetals) window.__burstPetals(80);
+      });
+      grid.appendChild(b);
+    }
+    if (dc) dc.textContent = lit.length;
+  }
+  document.getElementById("downloadCardBtn")?.addEventListener("click", () => {
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    const x = c.getContext("2d");
+    const g = x.createLinearGradient(0, 0, 0, 1350);
+    g.addColorStop(0, "#5c0e14"); g.addColorStop(.55, "#9d1b2e"); g.addColorStop(1, "#7a1020");
+    x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+    x.strokeStyle = "#e9c46a"; x.lineWidth = 6; x.strokeRect(48, 48, 984, 1254);
+    x.lineWidth = 2; x.strokeRect(72, 72, 936, 1206);
+    x.textAlign = "center"; x.fillStyle = "#f2c230";
+    for (let i = 0; i < 12; i++) { x.beginPath(); x.arc(130 + i * 75, 130, 22, 0, 7); x.fill(); }
+    x.fillStyle = "#ffe9b0"; x.font = "44px Georgia";
+    x.fillText("॥ श्री गणेशाय नमः ॥", 540, 260);
+    x.font = "40px Georgia"; x.fillText("SAVE THE DATE", 540, 380);
+    x.fillStyle = "#fff8ec"; x.font = "italic bold 130px Georgia";
+    x.fillText("Muskan", 540, 560);
+    x.fillStyle = "#f2c230"; x.font = "italic 70px Georgia"; x.fillText("&", 540, 660);
+    x.fillStyle = "#fff8ec"; x.font = "italic bold 130px Georgia";
+    x.fillText("Sachin", 540, 810);
+    x.fillStyle = "#ffe9b0"; x.font = "52px Georgia";
+    x.fillText("Thursday, 13 May 2027", 540, 950);
+    x.font = "42px Georgia"; x.fillText("Sachin's House · Tighra, Uttar Pradesh", 540, 1030);
+    x.font = "38px Georgia"; x.fillStyle = "#f2c230";
+    x.fillText("sachinwedsmuskan.duckdns.org", 540, 1160);
+    x.font = "40px Georgia"; x.fillText("#SachinWedsMuskan", 540, 1230);
+    const a = document.createElement("a");
+    a.download = "Muskan-Sachin-Save-The-Date.png"; a.href = c.toDataURL("image/png"); a.click();
+  });
+  document.getElementById("allCalendarBtn")?.addEventListener("click", () => {
+    const ev = [
+      ["Shubh Haldi - Muskan & Sachin", "20270512T100000", "20270512T130000"],
+      ["Shubh Vivah - Muskan & Sachin", "20270513T190000", "20270513T235900"],
+      ["Milan evam Vidai - Muskan & Sachin", "20270514T090000", "20270514T120000"],
+      ["Bahu Bhoj - Muskan & Sachin", "20270514T190000", "20270514T220000"]];
+    let ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SachinWedsMuskan//EN\r\n";
+    ev.forEach(([t, s, e], i) => {
+      ics += "BEGIN:VEVENT\r\nUID:swm-" + i + "@sachinwedsmuskan\r\nDTSTAMP:20261228T000000Z\r\nDTSTART;TZID=Asia/Kolkata:" + s +
+        "\r\nDTEND;TZID=Asia/Kolkata:" + e + "\r\nSUMMARY:" + t +
+        "\r\nLOCATION:Sachin's House\\, Tighra\\, Uttar Pradesh 272125\r\nDESCRIPTION:https://sachinwedsmuskan.duckdns.org/\r\nEND:VEVENT\r\n";
+    });
+    ics += "END:VCALENDAR";
+    const a = document.createElement("a");
+    a.download = "Muskan-Sachin-Wedding-Functions.ics";
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.click();
+  });
+})();
