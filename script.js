@@ -680,21 +680,9 @@
   const btn = document.getElementById("voiceInviteBtn");
   let audio = null, speaking = false, playedOnce = false, resumeMusic = false;
   function label() { if (btn) btn.textContent = speaking ? "⏹️ रोकें · Stop voice" : "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; }
-  let voiceLoading=null;
-  function loadVoice(){
-    if(window.__VOICE_MP3) return Promise.resolve();
-    if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
-      const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z28"; sc.onload=res; sc.onerror=rej;
-      document.head.appendChild(sc);
-    });
-    return voiceLoading;
-  }
-  /* Warm the voice file when the phone is idle, so first paint stays fast */
-  if("requestIdleCallback" in window) requestIdleCallback(()=>loadVoice().catch(()=>{}),{timeout:4000});
-  else setTimeout(()=>loadVoice().catch(()=>{}),2500);
+  function loadVoice(){ return Promise.resolve(); }
   function voiceSrc(){ const l=localStorage.getItem("wedding-voice-lang")||"hi";
-    return l==="en"?(window.__VOICE_EN||window.__VOICE_MP3):window.__VOICE_MP3; }
+    return l==="en"?"assets/voice-en.mp3":"assets/voice-hi.mp3"; }
   function ensureAudio() {
     const src=voiceSrc();
     if (audio && audio.dataset.src!==src){ audio.pause(); audio=null; speaking=false; }
@@ -927,26 +915,17 @@ if ("serviceWorker" in navigator) {
   async function shareRoyalStatus(targetLabel) {
     const caption = "Muskan ♥ Sachin · 13 May 2027 · Baghua\n" + myLink + "\n#SachinWedsMuskan";
     try {
-      if (!window.__POSTERS) {
-        await new Promise((res, rej) => {
-          const sc = document.createElement("script");
-          sc.src = "posters.js?v=20261228z28"; sc.onload = res; sc.onerror = rej;
-          document.head.appendChild(sc);
-        });
-      }
-      const src = window.__POSTERS && window.__POSTERS.royalStatus;
-      if (src) {
-        const blob = await (await fetch(src)).blob();
-        const file = new File([blob], "muskan-sachin-status.jpg", { type: "image/jpeg" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], text: caption, title: "Muskan & Sachin Wedding" });
-          note("Choose " + targetLabel + "!");
-          return;
-        }
-        const a = document.createElement("a"); a.href = src; a.download = "muskan-sachin-status.jpg"; a.click();
-        note("Poster saved! Open " + targetLabel + " to post it.");
+      const src = "assets/royalStatus.jpg";
+      const blob = await (await fetch(src)).blob();
+      const file = new File([blob], "muskan-sachin-status.jpg", { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: caption, title: "Muskan & Sachin Wedding" });
+        note("Choose " + targetLabel + "!");
         return;
       }
+      const a = document.createElement("a"); a.href = src; a.download = "muskan-sachin-status.jpg"; a.click();
+      note("Poster saved! Open " + targetLabel + " to post it.");
+      return;
     } catch (e) { if (e && e.name === "AbortError") return; }
     shareCanvas(mainPoster(), "muskan-sachin-status.png", caption);
   }
@@ -1016,8 +995,8 @@ if ("serviceWorker" in navigator) {
   const loader=document.getElementById("royalLoader");
   if(loader) setTimeout(()=>{loader.classList.add("gone"); setTimeout(()=>loader.remove(),800);},1100);
   const hero=document.querySelector(".hero");
-  if(hero && window.__ROYAL_BG){
-    hero.style.backgroundImage="url("+(window.__ROYAL_BG_BLUR||window.__ROYAL_BG)+")";
+  if(hero){
+    hero.style.backgroundImage="url(assets/royal-bg-blur.jpg)";
     let ticking=false;
     window.addEventListener("scroll",()=>{
       if(ticking) return; ticking=true;
@@ -1130,42 +1109,21 @@ if ("serviceWorker" in navigator) {
   }
 })();
 
-/* ═══ Canva posters: lazy load, cover background, download/share ═══ */
+/* ═══ Posters & backgrounds (native JPG/MP3 assets) ═══ */
 (function(){
   const cover=document.querySelector(".cover,#cover");
-  if(cover&&window.__ROYAL_BG){
-    cover.style.backgroundImage="linear-gradient(rgba(255,248,236,.88),rgba(255,243,218,.92)),url("+window.__ROYAL_BG+")";
+  if(cover){
+    cover.style.backgroundImage="linear-gradient(rgba(255,248,236,.88),rgba(255,243,218,.92)),url(assets/royal-bg.jpg)";
   }
-  let loading=null;
-  function loadPosters(){
-    if(window.__POSTERS) return Promise.resolve();
-    if(!loading) loading=new Promise((res,rej)=>{
-      const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z28"; sc.onload=res; sc.onerror=rej;
-      document.head.appendChild(sc);
-    });
-    return loading;
-  }
-  function fill(){
-    document.querySelectorAll("img[data-poster]").forEach(img=>{
-      const src=window.__POSTERS&&window.__POSTERS[img.dataset.poster];
-      if(src&&!img.src) img.src=src;
-    });
-  }
-  const targets=document.querySelectorAll("#invitation,#share,.share-more");
-  if("IntersectionObserver" in window&&targets.length){
-    const io=new IntersectionObserver(es=>{
-      if(es.some(e=>e.isIntersecting)){ loadPosters().then(fill).catch(()=>{}); io.disconnect(); }
-    },{rootMargin:"600px"});
-    targets.forEach(t=>io.observe(t));
-  } else loadPosters().then(fill).catch(()=>{});
+  document.querySelectorAll("img[data-poster]").forEach(img=>{
+    if(!img.src) img.src="assets/"+img.dataset.poster+".jpg";
+  });
   document.addEventListener("click",async e=>{
     const dl=e.target.closest("[data-download-poster]");
     const sh=e.target.closest("[data-share-poster]");
     if(!dl&&!sh) return;
     const key=(dl||sh).dataset.downloadPoster||(dl||sh).dataset.sharePoster;
-    try{ await loadPosters(); fill(); }catch(err){ return; }
-    const src=window.__POSTERS[key]; if(!src) return;
+    const src="assets/"+key+".jpg";
     if(dl){
       const a=document.createElement("a"); a.href=src;
       a.download="Muskan-Sachin-"+key+".jpg"; a.click();
@@ -1183,26 +1141,14 @@ if ("serviceWorker" in navigator) {
 
 /* ═══ Original shaadi music loop (shehnai + harmonium + tabla + tanpura) ═══ */
 (function(){
-  let audio=null, loading=null, wantOn=false;
-  function load(){
-    if(window.__SHAADI_MUSIC) return Promise.resolve();
-    if(!loading) loading=new Promise((res,rej)=>{
-      const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z28"; sc.onload=res; sc.onerror=rej;
-      document.head.appendChild(sc);
-    });
-    return loading;
-  }
-  if("requestIdleCallback" in window) requestIdleCallback(()=>load().catch(()=>{}),{timeout:5000});
+  let audio=null, wantOn=false;
   const oldSet=window.__setMusic;
   window.__setMusic=async function(on){
     wantOn=!!on;
     if(!on){ if(audio) audio.pause(); if(oldSet) oldSet(false); return; }
     if(window.__muted) return;
-    try{ await load(); }catch(e){ if(oldSet) oldSet(true); return; }
-    if(!wantOn) return;
     if(oldSet) oldSet(false);
-    if(!audio){ audio=new Audio(window.__SHAADI_MUSIC); audio.loop=true; audio.volume=0.55; audio.preload="auto"; }
+    if(!audio){ audio=new Audio("assets/shaadi-music.mp3"); audio.loop=true; audio.volume=0.55; audio.preload="auto"; }
     audio.play().catch(()=>{ if(oldSet) oldSet(true); });
   };
   const oldIsOn=window.__musicIsOn;
