@@ -1081,3 +1081,15 @@ if ("serviceWorker" in navigator) {
     }, 2500);
   });
 })();
+
+/* Share karein: native share sheet */
+(function(){
+  const b=document.getElementById("shareHubBtn"); if(!b) return;
+  b.addEventListener("click", async ()=>{
+    const guest=new URLSearchParams(location.search).get("to");
+    const url="https://sachinwedsmuskan.duckdns.org/"+(guest?"?to="+encodeURIComponent(guest).replace(/%20/g,"+"):"");
+    const data={title:"Muskan & Sachin Wedding Invitation",text:"Muskan ♥ Sachin · 13 May 2027 · Baghua\n#SachinWedsMuskan",url};
+    if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+    else { try{ await navigator.clipboard.writeText(url); const n=document.getElementById("shareNote"); if(n)n.textContent="Link copied!"; }catch(e){} }
+  });
+})();
