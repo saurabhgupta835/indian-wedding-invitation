@@ -441,10 +441,10 @@
   });
 
   /* ── Digital shagun ───────────────────────────────── */
-  const upiEl = $("#upiId");
+  const upiEl = $("#upiId") || document.createElement("p");
   if (cfg.upiId) {
     upiEl.textContent = cfg.upiId;
-    $("#copyUpiBtn").addEventListener("click", async () => {
+    ($("#copyUpiBtn")||document.createElement("button")).addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(cfg.upiId);
         $("#upiNote").textContent = "UPI ID copied — thank you for your blessings 🙏";
@@ -1077,7 +1077,7 @@ if ("serviceWorker" in navigator) {
     if (note) note.textContent = "Opening your UPI app… enter amount and pay 🙏";
     window.location.href = url;
     setTimeout(() => {
-      if (note && !document.hidden) note.textContent = "App didn't open? Copy the UPI ID above and pay in GPay/PhonePe/Paytm.";
+      if (note && !document.hidden) note.textContent = "App didn't open? Please try again, or open GPay and scan the QR poster from Share section.";
     }, 2500);
   });
 })();
