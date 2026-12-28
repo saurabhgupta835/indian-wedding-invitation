@@ -157,6 +157,7 @@
     if (opened) return;
     opened = true;
     cover.classList.add("open");
+    document.body.classList.add("opened");
     invite.setAttribute("aria-hidden", "false");
     document.body.classList.remove("locked");
     $("#musicBtn").hidden = false;
@@ -269,7 +270,22 @@
       if (cleared) return;
       cleared = true;
       canvas.classList.add("cleared");
+      wrap.classList.add("cleared");
       burstPetals(70);
+      try {
+        if (!window.__muted) {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine"; o.frequency.value = f;
+            const t = ctx.currentTime + idx * 0.08;
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+            o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.5);
+          });
+        }
+      } catch {}
     }
     canvas.addEventListener("pointerdown", (e) => { scratching = true; canvas.setPointerCapture(e.pointerId); scratch(e); });
     canvas.addEventListener("pointermove", (e) => { if (scratching) scratch(e); });
@@ -545,6 +561,13 @@
     beats++; if (dc) dc.textContent = beats;
     dhol.classList.add("beat");
     setTimeout(() => dhol.classList.remove("beat"), 110);
+    const box = dhol.closest(".dhol-box");
+    if (box) {
+      const ring = document.createElement("span");
+      ring.className = "dhol-ring";
+      box.appendChild(ring);
+      setTimeout(() => ring.remove(), 680);
+    }
     try {
       const ctx = vote._ctx || (vote._ctx = new (window.AudioContext || window.webkitAudioContext)());
       const o = ctx.createOscillator(), g = ctx.createGain();
@@ -728,7 +751,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z24"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z25"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1158,6 +1181,8 @@ if ("serviceWorker" in navigator) {
   /* Reveal variations */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}}),{threshold:.12});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  const tlIo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in-view");tlIo.unobserve(e.target);}}),{threshold:.3});
+  document.querySelectorAll(".timeline-item").forEach(el=>tlIo.observe(el));
   /* Countdown flip on change */
   document.querySelectorAll("#countdown [class*=num],#countdown strong,#countdown b").forEach(el=>{
     new MutationObserver(()=>{el.classList.remove("flip-anim");void el.offsetWidth;el.classList.add("flip-anim");})
@@ -1228,7 +1253,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z24"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z25"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1275,7 +1300,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z24"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z25"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
