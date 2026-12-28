@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Ananya &amp; Rohan — Wedding Invitation</title>
+<meta name="description" content="An interactive Indian wedding invitation — slide to unfold, scratch to reveal the date, celebrations, memories and RSVP." />
+<meta name="theme-color" content="#5c0e14" />
+<meta property="og:title" content="Ananya & Rohan — Wedding Invitation" />
+<meta property="og:description" content="Saturday, 13 February 2027 · Jaipur. Slide to unfold our invitation." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%235c0e14'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23e9c46a' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Falling petals -->
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- ══════════ COVER : slide to unfold ══════════ -->
+<div id="cover" role="dialog" aria-label="Wedding invitation cover">
+  <div class="curtain curtain-left" aria-hidden="true"></div>
+  <div class="curtain curtain-right" aria-hidden="true"></div>
+
+  <div class="cover-card">
+    <p class="cover-shubh">॥ शुभ विवाह ॥</p>
+    <div class="jhumka" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p class="cover-eyebrow">The wedding of</p>
+    <h1 class="cover-names"><span data-bind="bride">Ananya</span><em>&amp;</em><span data-bind="groom">Rohan</span></h1>
+    <p class="cover-date"><span data-bind="weddingDateLabel">Saturday, 13 February 2027</span> · <span data-bind="city">Jaipur</span></p>
+    <p class="cover-guest" id="guestGreeting" hidden></p>
+
+    <!-- Corset ribbon -->
+    <div class="corset" aria-hidden="true">
+      <div class="corset-lace"></div>
+      <div class="corset-knot"></div>
+    </div>
+
+    <div class="slide-wrap">
+      <div class="slide-track" id="slideTrack">
+        <div class="slide-fill" id="slideFill"></div>
+        <span class="slide-label">Slide to unfold&nbsp;&nbsp;→</span>
+        <button class="slide-knob" id="slideKnob" type="button" aria-label="Slide to unfold the invitation">❦</button>
+      </div>
+      <button class="cover-open-btn" id="openBtn" type="button">Tap to open</button>
+    </div>
+  </div>
+</div>
+
+<!-- Music toggle -->
+<button id="musicBtn" type="button" aria-label="Toggle music" aria-pressed="false" hidden>
+  <span class="music-icon" aria-hidden="true">♪</span>
+</button>
+
+<main id="invite" aria-hidden="true">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <p class="eyebrow">॥ श्री गणेशाय नमः ॥</p>
+    <div class="ganesh" aria-hidden="true">ॐ</div>
+    <p class="hero-line" data-bind="invitationLine">Together with their families, joyfully invite you to celebrate the wedding of</p>
+    <h2 class="hero-names"><span data-bind="bride">Ananya</span><em>&amp;</em><span data-bind="groom">Rohan</span></h2>
+    <div class="divider" aria-hidden="true"><span></span>❦<span></span></div>
+    <p class="hero-date" data-bind="weddingDateLabel">Saturday, 13 February 2027</p>
+    <p class="hero-venue"><span data-bind="venueName">The Courtyard</span> · <span data-bind="city">Jaipur</span></p>
+    <p class="scroll-hint" aria-hidden="true">Scroll<span>⌄</span></p>
+  </section>
+
+  <!-- ══════════ OUR INVITATION ══════════ -->
+  <section class="section reveal" id="invitation">
+    <p class="eyebrow">With the blessings of our elders</p>
+    <h3 class="section-title">Our Invitation</h3>
+    <div class="family-grid">
+      <article class="family-card">
+        <p class="family-role">The Bride</p>
+        <h4 data-bind="bride">Ananya</h4>
+        <p class="family-parents">Daughter of<br /><span data-bind="brideParents"></span></p>
+      </article>
+      <div class="family-amp" aria-hidden="true">&amp;</div>
+      <article class="family-card">
+        <p class="family-role">The Groom</p>
+        <h4 data-bind="groom">Rohan</h4>
+        <p class="family-parents">Son of<br /><span data-bind="groomParents"></span></p>
+      </article>
+    </div>
+    <p class="section-text">
+      Two families, one celebration. Your presence, blessings and dancing
+      shoes are warmly requested for three days of colour, music and love.
+    </p>
+  </section>
+
+  <!-- ══════════ SAVE THE DATE : scratch ══════════ -->
+  <section class="section reveal" id="save-date">
+    <p class="eyebrow">Save the Date</p>
+    <h3 class="section-title">Scratch to Reveal</h3>
+    <div class="scratch-wrap">
+      <div class="scratch-under">
+        <p class="scratch-day" id="scratchDay">SATURDAY</p>
+        <p class="scratch-date" id="scratchDate">13 FEBRUARY 2027</p>
+        <p class="scratch-city" data-bind="city">Jaipur, Rajasthan</p>
+      </div>
+      <canvas id="scratchCanvas" aria-label="Scratch card hiding the wedding date"></canvas>
+    </div>
+    <button class="btn btn-ghost" id="revealDateBtn" type="button">Reveal without scratching</button>
+  </section>
+
+  <!-- ══════════ COUNTDOWN ══════════ -->
+  <section class="section reveal" id="countdown">
+    <p class="eyebrow">Counting down to forever</p>
+    <h3 class="section-title">The Big Day</h3>
+    <div class="count-grid" role="timer" aria-label="Countdown to the wedding">
+      <div class="count-box"><strong id="cdDays">–</strong><span>Days</span></div>
+      <div class="count-box"><strong id="cdHours">–</strong><span>Hours</span></div>
+      <div class="count-box"><strong id="cdMins">–</strong><span>Minutes</span></div>
+      <div class="count-box"><strong id="cdSecs">–</strong><span>Seconds</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="addCalendarBtn" type="button">Add to calendar</button>
+      <a class="btn btn-ghost" id="mapsBtn" href="#" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </section>
+
+  <!-- ══════════ OUR MEMORIES ══════════ -->
+  <section class="section reveal" id="memories">
+    <p class="eyebrow">Our story so far</p>
+    <h3 class="section-title">Our Memories</h3>
+    <div class="gallery" id="gallery"></div>
+    <p class="section-text small">Tap a card to view it larger. Replace these illustrated cards with your photos in <code>config.js</code>.</p>
+  </section>
+
+  <!-- ══════════ CELEBRATIONS ══════════ -->
+  <section class="section reveal" id="celebrations">
+    <p class="eyebrow">Three days of celebration</p>
+    <h3 class="section-title">The Celebrations</h3>
+    <div class="events" id="events"></div>
+  </section>
+
+  <!-- ══════════ RSVP ══════════ -->
+  <section class="section reveal" id="rsvp">
+    <p class="eyebrow">Kindly respond</p>
+    <h3 class="section-title">RSVP</h3>
+    <form id="rsvpForm" class="rsvp-form">
+      <label>Your name
+        <input type="text" id="rsvpName" placeholder="e.g. Sharma Family" autocomplete="name" required />
+      </label>
+      <label>Guests attending
+        <select id="rsvpGuests">
+          <option value="1">1 guest</option>
+          <option value="2" selected>2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+          <option value="5+">5+ guests</option>
+        </select>
+      </label>
+      <fieldset class="rsvp-choice">
+        <legend>Will you join us?</legend>
+        <label><input type="radio" name="attending" value="Joyfully accepts" checked /> Joyfully accepts</label>
+        <label><input type="radio" name="attending" value="Regretfully declines" /> Regretfully declines</label>
+      </fieldset>
+      <button class="btn btn-wide" type="submit">Send RSVP on WhatsApp</button>
+      <p class="rsvp-note" id="rsvpNote" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ══════════ THANK YOU ══════════ -->
+  <section class="section thankyou reveal">
+    <div class="divider" aria-hidden="true"><span></span>❦<span></span></div>
+    <h3 class="thankyou-title">Thank You</h3>
+    <p class="section-text">
+      We can't wait to celebrate with you.<br />
+      <strong><span data-bind="bride">Ananya</span> &amp; <span data-bind="groom">Rohan</span></strong>
+    </p>
+    <p class="hashtag" data-bind="hashtag">#AnanyaWedsRohan</p>
+  </section>
+
+  <footer class="footer">
+    <p>Made with love · Interactive Indian Wedding Invitation</p>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" hidden role="dialog" aria-label="Memory photo">
+  <button id="lightboxClose" type="button" aria-label="Close">×</button>
+  <figure>
+    <div id="lightboxArt"></div>
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

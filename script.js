@@ -1,0 +1,367 @@
+/* Interactive Indian Wedding Invitation — behaviour
+   All content comes from config.js (window.WEDDING_CONFIG). */
+(function () {
+  "use strict";
+  const cfg = window.WEDDING_CONFIG || {};
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const esc = (t) =>
+    String(t ?? "").replace(/[&<>"']/g, (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ── Bind config text ─────────────────────────────── */
+  $$("[data-bind]").forEach((el) => {
+    const key = el.getAttribute("data-bind");
+    if (cfg[key]) el.textContent = cfg[key];
+  });
+  document.title = `${cfg.bride || "Bride"} & ${cfg.groom || "Groom"} — Wedding Invitation`;
+
+  const wedding = new Date(cfg.weddingDateTime);
+  if (!isNaN(wedding)) {
+    $("#scratchDay").textContent = wedding
+      .toLocaleDateString("en-IN", { weekday: "long", timeZone: "Asia/Kolkata" })
+      .toUpperCase();
+    $("#scratchDate").textContent = wedding
+      .toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
+      .toUpperCase();
+  }
+  $("#mapsBtn").href =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(cfg.mapsQuery || cfg.venueAddress || cfg.city || "");
+
+  /* Guest personalisation: ?to=Sharma+Family */
+  const guest = new URLSearchParams(location.search).get("to");
+  if (guest) {
+    const g = $("#guestGreeting");
+    g.textContent = `Dear ${guest}, you are invited`;
+    g.hidden = false;
+    const nameInput = $("#rsvpName");
+    if (nameInput && !nameInput.value) nameInput.value = guest;
+  }
+
+  /* ── Gallery ──────────────────────────────────────── */
+  const initials = `${(cfg.bride || "A")[0]} ♥ ${(cfg.groom || "R")[0]}`;
+  const gallery = $("#gallery");
+  (cfg.memories || []).forEach((m, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "memory-card";
+    btn.setAttribute("aria-label", `View memory: ${m.caption || i + 1}`);
+    btn.innerHTML = `
+      <div class="memory-art tone-${esc(m.tone || "rose")}">
+        ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.caption || "Wedding memory")}" loading="lazy" />`
+                  : `<span class="memory-initials">${esc(initials)}</span>`}
+      </div>
+      <div class="memory-caption">${esc(m.caption || "")}</div>`;
+    btn.addEventListener("click", () => openLightbox(m));
+    gallery.appendChild(btn);
+  });
+
+  const lightbox = $("#lightbox");
+  function openLightbox(m) {
+    $("#lightboxArt").innerHTML = `
+      <div class="memory-art tone-${esc(m.tone || "rose")}">
+        ${m.image ? `<img src="${esc(m.image)}" alt="${esc(m.caption || "Wedding memory")}" />`
+                  : `<span class="memory-initials">${esc(initials)}</span>`}
+      </div>`;
+    $("#lightboxCaption").textContent = m.caption || "";
+    lightbox.hidden = false;
+  }
+  $("#lightboxClose").addEventListener("click", () => (lightbox.hidden = true));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lightbox.hidden = true; });
+
+  /* ── Events ───────────────────────────────────────── */
+  const icons = { mehendi: "✿", haldi: "☀", sangeet: "♪", wedding: "❦" };
+  const eventsEl = $("#events");
+  (cfg.events || []).forEach((ev) => {
+    const card = document.createElement("article");
+    card.className = "event-card";
+    card.innerHTML = `
+      <div class="event-icon" aria-hidden="true">${icons[ev.icon] || "❦"}</div>
+      <h4>${esc(ev.name)}</h4>
+      <p class="event-date">${esc(ev.dateLabel)}</p>
+      <div class="event-meta">
+        <span><b>Time:</b> ${esc(ev.time)}</span>
+        <span><b>Venue:</b> ${esc(ev.venue)}</span>
+        ${ev.dressCode ? `<span><b>Dress code:</b> ${esc(ev.dressCode)}</span>` : ""}
+        ${ev.note ? `<span>${esc(ev.note)}</span>` : ""}
+      </div>
+      <button class="btn btn-ghost" type="button">Add to calendar</button>`;
+    card.querySelector("button").addEventListener("click", () =>
+      downloadICS(`${ev.name} — ${cfg.bride} & ${cfg.groom}`, ev.start, ev.end,
+        `${ev.venue}, ${cfg.city || ""}`, ev.note || ""));
+    eventsEl.appendChild(card);
+  });
+
+  /* ── Calendar (.ics) ──────────────────────────────── */
+  function icsDate(iso) {
+    return new Date(iso).toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  }
+  function downloadICS(title, start, end, location, description) {
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN",
+      "BEGIN:VEVENT",
+      `UID:${Date.now()}@wedding-invitation`,
+      `DTSTAMP:${icsDate(new Date().toISOString())}`,
+      `DTSTART:${icsDate(start)}`,
+      `DTEND:${icsDate(end || start)}`,
+      `SUMMARY:${title}`,
+      `LOCATION:${location}`,
+      `DESCRIPTION:${description}`,
+      "END:VEVENT", "END:VCALENDAR",
+    ].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = title.replace(/[^\w]+/g, "-") + ".ics";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
+  $("#addCalendarBtn").addEventListener("click", () =>
+    downloadICS(`Wedding — ${cfg.bride} & ${cfg.groom}`, cfg.weddingDateTime,
+      new Date(wedding.getTime() + 5 * 3600e3).toISOString(),
+      `${cfg.venueName || ""}, ${cfg.city || ""}`, cfg.hashtag || ""));
+
+  /* ── Countdown ────────────────────────────────────── */
+  const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+  function tick() {
+    let diff = wedding - new Date();
+    if (isNaN(diff)) return;
+    if (diff < 0) diff = 0;
+    $("#cdDays").textContent = Math.floor(diff / 86400e3);
+    $("#cdHours").textContent = pad(Math.floor(diff / 3600e3) % 24);
+    $("#cdMins").textContent = pad(Math.floor(diff / 60e3) % 60);
+    $("#cdSecs").textContent = pad(Math.floor(diff / 1e3) % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ── Cover: slide to unfold ───────────────────────── */
+  const cover = $("#cover");
+  const invite = $("#invite");
+  const track = $("#slideTrack");
+  const knob = $("#slideKnob");
+  const fill = $("#slideFill");
+  document.body.classList.add("locked");
+  let opened = false;
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    cover.classList.add("open");
+    invite.setAttribute("aria-hidden", "false");
+    document.body.classList.remove("locked");
+    $("#musicBtn").hidden = false;
+    startPetals();
+    initScratch();
+    revealObserver();
+    setTimeout(() => cover.remove(), 1600);
+  }
+  $("#openBtn").addEventListener("click", openInvitation);
+  /* Preview/demo link: ?open=1 skips the cover */
+  if (new URLSearchParams(location.search).get("open") === "1") {
+    setTimeout(openInvitation, 350);
+  }
+  knob.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+      e.preventDefault(); openInvitation();
+    }
+  });
+
+  let dragging = false;
+  function setKnob(clientX) {
+    const rect = track.getBoundingClientRect();
+    const max = rect.width - knob.offsetWidth - 8;
+    const x = Math.min(max, Math.max(0, clientX - rect.left - knob.offsetWidth / 2));
+    knob.style.left = 4 + x + "px";
+    fill.style.width = 58 + x + "px";
+    if (x >= max * 0.86) openInvitation();
+    return x / max;
+  }
+  function resetKnob() {
+    knob.style.transition = fill.style.transition = "all .35s ease";
+    knob.style.left = "4px"; fill.style.width = "58px";
+    setTimeout(() => (knob.style.transition = fill.style.transition = ""), 380);
+  }
+  knob.addEventListener("pointerdown", (e) => {
+    dragging = true; knob.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  knob.addEventListener("pointermove", (e) => { if (dragging) setKnob(e.clientX); });
+  knob.addEventListener("pointerup", () => { dragging = false; if (!opened) resetKnob(); });
+  knob.addEventListener("pointercancel", () => { dragging = false; if (!opened) resetKnob(); });
+
+  /* ── Reveal on scroll ─────────────────────────────── */
+  function revealObserver() {
+    const els = $$(".reveal");
+    const showVisible = () =>
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.92 && r.bottom > 0) el.classList.add("in");
+      });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        }),
+        { threshold: 0.08 }
+      );
+      els.forEach((el) => io.observe(el));
+    }
+    /* Fallback so content is never stuck invisible */
+    showVisible();
+    addEventListener("scroll", showVisible, { passive: true });
+    addEventListener("resize", showVisible);
+    setTimeout(showVisible, 600);
+  }
+
+  /* ── Scratch card ─────────────────────────────────── */
+  let scratchReady = false;
+  function initScratch() {
+    if (scratchReady) return;
+    scratchReady = true;
+    const canvas = $("#scratchCanvas");
+    const wrap = canvas.parentElement;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = wrap.clientWidth, h = wrap.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#e9c46a"); grad.addColorStop(0.5, "#c9973f"); grad.addColorStop(1, "#e9c46a");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(92,14,20,.85)";
+    ctx.font = "600 15px Jost, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✦  SCRATCH HERE  ✦", w / 2, h / 2 - 4);
+    ctx.font = "300 13px Jost, sans-serif";
+    ctx.fillText("to reveal our date", w / 2, h / 2 + 20);
+
+    let scratching = false, cleared = false, moves = 0;
+    function scratch(e) {
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath(); ctx.arc(x, y, 30, 0, Math.PI * 2); ctx.fill();
+      if (++moves % 14 === 0 && !cleared) checkCleared();
+    }
+    function checkCleared() {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparent = 0, total = 0;
+      for (let i = 3; i < data.length; i += 40) { total++; if (data[i] === 0) transparent++; }
+      if (transparent / total > 0.42) clearScratch();
+    }
+    function clearScratch() {
+      if (cleared) return;
+      cleared = true;
+      canvas.classList.add("cleared");
+      burstPetals(26);
+    }
+    canvas.addEventListener("pointerdown", (e) => { scratching = true; canvas.setPointerCapture(e.pointerId); scratch(e); });
+    canvas.addEventListener("pointermove", (e) => { if (scratching) scratch(e); });
+    canvas.addEventListener("pointerup", () => (scratching = false));
+    canvas.addEventListener("pointercancel", () => (scratching = false));
+    $("#revealDateBtn").addEventListener("click", clearScratch);
+  }
+
+  /* ── Falling petals ───────────────────────────────── */
+  const petalCanvas = $("#petals");
+  const pctx = petalCanvas.getContext("2d");
+  let petals = [], petalRAF = null;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function sizePetals() {
+    petalCanvas.width = innerWidth; petalCanvas.height = innerHeight;
+  }
+  addEventListener("resize", sizePetals); sizePetals();
+  function makePetal(burst) {
+    return {
+      x: Math.random() * innerWidth,
+      y: burst ? innerHeight * 0.45 + Math.random() * 80 : -20 - Math.random() * innerHeight * 0.4,
+      r: 5 + Math.random() * 7,
+      vy: 0.55 + Math.random() * 1.15,
+      vx: (Math.random() - 0.5) * (burst ? 3.2 : 0.8),
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.045,
+      hue: ["#c1273f", "#e9c46a", "#e88ca0", "#d96a7e"][Math.floor(Math.random() * 4)],
+      alpha: 0.55 + Math.random() * 0.4,
+    };
+  }
+  function drawPetals() {
+    pctx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+    petals = petals.filter((p) => p.y < innerHeight + 30);
+    for (const p of petals) {
+      p.x += p.vx + Math.sin(p.rot * 3) * 0.45;
+      p.y += p.vy; p.rot += p.vr;
+      pctx.save();
+      pctx.translate(p.x, p.y); pctx.rotate(p.rot);
+      pctx.globalAlpha = p.alpha; pctx.fillStyle = p.hue;
+      pctx.beginPath();
+      pctx.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+      pctx.fill(); pctx.restore();
+    }
+    if (petals.length) petalRAF = requestAnimationFrame(drawPetals);
+    else { petalRAF = null; pctx.clearRect(0, 0, petalCanvas.width, petalCanvas.height); }
+  }
+  function startPetals() {
+    if (reduced) return;
+    for (let i = 0; i < 34; i++) petals.push(makePetal(false));
+    if (!petalRAF) drawPetals();
+  }
+  function burstPetals(n) {
+    if (reduced) return;
+    for (let i = 0; i < n; i++) petals.push(makePetal(true));
+    if (!petalRAF) drawPetals();
+  }
+
+  /* ── Music: gentle synthesized tanpura-like loop ──── */
+  const musicBtn = $("#musicBtn");
+  let audioCtx = null, musicTimer = null, musicOn = false;
+  function pluck(freq, when, gainVal) {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(gainVal, when + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + 2.6);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(when); osc.stop(when + 2.8);
+  }
+  function musicLoop() {
+    // Sa Pa Sa (upper) Sa — a calm wedding drone, no copyrighted audio.
+    const notes = [196, 294, 392, 294];
+    notes.forEach((f, i) => pluck(f, audioCtx.currentTime + i * 0.85, 0.055));
+  }
+  musicBtn.addEventListener("click", async () => {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    await audioCtx.resume();
+    musicOn = !musicOn;
+    musicBtn.classList.toggle("playing", musicOn);
+    musicBtn.setAttribute("aria-pressed", String(musicOn));
+    if (musicOn) { musicLoop(); musicTimer = setInterval(musicLoop, 3400); }
+    else clearInterval(musicTimer);
+  });
+
+  /* ── RSVP ─────────────────────────────────────────── */
+  $("#rsvpForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("#rsvpName").value.trim();
+    const guests = $("#rsvpGuests").value;
+    const attending = $('input[name="attending"]:checked').value;
+    const msg =
+      `Namaste! ${name} — ${attending} for ${cfg.bride} & ${cfg.groom}'s wedding ` +
+      `(${cfg.weddingDateLabel}, ${cfg.city}). Guests: ${guests}. ${cfg.hashtag || ""}`;
+    const note = $("#rsvpNote");
+    if (cfg.whatsappNumber) {
+      window.open(`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      note.textContent = "Opening WhatsApp with your RSVP…";
+    } else {
+      try {
+        await navigator.clipboard.writeText(msg);
+        note.textContent = "RSVP copied — paste it to the family on WhatsApp. (Set whatsappNumber in config.js for one-tap sending.)";
+      } catch {
+        note.textContent = msg;
+      }
+    }
+    burstPetals(18);
+  });
+})();
