@@ -33,7 +33,7 @@
   const guest = new URLSearchParams(location.search).get("to");
   if (guest) {
     const g = $("#guestGreeting");
-    g.textContent = `Dear ${guest}, you are invited`;
+    g.textContent = `✦ Specially for ${guest} ✦`;
     g.hidden = false;
     const nameInput = $("#rsvpName");
     if (nameInput && !nameInput.value) nameInput.value = guest;
