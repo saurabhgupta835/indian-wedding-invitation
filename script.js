@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z21"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z22"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1257,7 +1257,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z21"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z22"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1304,7 +1304,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z21"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z22"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1387,4 +1387,28 @@ if ("serviceWorker" in navigator) {
       document.body.appendChild(f); setTimeout(()=>f.remove(),5000);
     }
   });
+})();
+
+/* ═══ One floating menu: sound, music, theme, language, top ═══ */
+(function(){
+  const wrap=document.createElement("div"); wrap.className="fab-wrap";
+  const menu=document.createElement("div"); menu.className="fab-menu";
+  const main=document.createElement("button"); main.type="button"; main.className="fab-main";
+  main.textContent="✦"; main.setAttribute("aria-label","Menu kholein");
+  const labels={muteBtn:"🔊 Sound",musicBtn:"🎵 Music",themeBtn:"🌙 Theme",langBtn:"हिं / EN"};
+  ["muteBtn","musicBtn","themeBtn","langBtn"].forEach(id=>{
+    const b=document.getElementById(id); if(!b) return;
+    b.hidden=false; b.dataset.fabLabel=labels[id];
+    const orig=b.textContent.trim();
+    b.textContent=labels[id];
+    new MutationObserver(()=>{ if(b.textContent!==labels[id]&&!b.textContent.includes("/")) b.textContent=labels[id]; })
+      .observe(b,{childList:true,characterData:true,subtree:true});
+    menu.appendChild(b);
+  });
+  const top=document.querySelector(".back-top");
+  if(top){ top.textContent="🪔 Upar"; menu.appendChild(top); }
+  wrap.appendChild(menu); wrap.appendChild(main);
+  document.body.appendChild(wrap);
+  main.addEventListener("click",e=>{e.stopPropagation();wrap.classList.toggle("open");});
+  document.addEventListener("click",e=>{ if(!wrap.contains(e.target)) wrap.classList.remove("open"); });
 })();
