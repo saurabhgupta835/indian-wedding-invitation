@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z15"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z16"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1257,7 +1257,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z15"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z16"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1295,4 +1295,32 @@ if ("serviceWorker" in navigator) {
       }catch(err){}
     }
   });
+})();
+
+/* ═══ Original shaadi music loop (shehnai + harmonium + tabla + tanpura) ═══ */
+(function(){
+  let audio=null, loading=null, wantOn=false;
+  function load(){
+    if(window.__SHAADI_MUSIC) return Promise.resolve();
+    if(!loading) loading=new Promise((res,rej)=>{
+      const sc=document.createElement("script");
+      sc.src="music.js?v=20261228z16"; sc.onload=res; sc.onerror=rej;
+      document.head.appendChild(sc);
+    });
+    return loading;
+  }
+  if("requestIdleCallback" in window) requestIdleCallback(()=>load().catch(()=>{}),{timeout:5000});
+  const oldSet=window.__setMusic;
+  window.__setMusic=async function(on){
+    wantOn=!!on;
+    if(!on){ if(audio) audio.pause(); if(oldSet) oldSet(false); return; }
+    if(window.__muted) return;
+    try{ await load(); }catch(e){ if(oldSet) oldSet(true); return; }
+    if(!wantOn) return;
+    if(oldSet) oldSet(false);
+    if(!audio){ audio=new Audio(window.__SHAADI_MUSIC); audio.loop=true; audio.volume=0.55; audio.preload="auto"; }
+    audio.play().catch(()=>{ if(oldSet) oldSet(true); });
+  };
+  const oldIsOn=window.__musicIsOn;
+  window.__musicIsOn=()=>!!(audio&&!audio.paused)||!!(oldIsOn&&oldIsOn());
 })();
