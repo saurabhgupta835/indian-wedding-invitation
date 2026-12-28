@@ -767,3 +767,8 @@ img, iframe, canvas { max-width: 100%; }
 .guest-photo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; max-width:560px; margin:.8rem auto 0; }
 .guest-photo-grid img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; border:2px solid #d4af37; }
 @media (max-width:420px){ .share-grid{grid-template-columns:1fr;} }
+.shagun-amounts { display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; margin:.8rem 0; }
+.amt { border:1.5px solid #b8860b; background:#fff8e6; color:#7a1f1f; border-radius:999px; padding:.45rem 1rem; font-weight:700; cursor:pointer; min-height:42px; }
+.amt.active { background:#7a1f1f; color:#ffe9b0; }
+#shagunAmount { display:block; width:min(320px,90%); margin:.4rem auto .9rem; padding:.75rem 1rem; border-radius:12px; border:1.5px solid #d4af37; font-size:1rem; text-align:center; }
+#payUpiBtn { display:block; margin:0 auto .6rem; }

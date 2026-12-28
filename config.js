@@ -79,7 +79,7 @@ window.WEDDING_CONFIG = {
 
   // Digital shagun (optional): your UPI ID for the gift envelope.
   // Leave empty to hide the copy button. Demo value shown until replaced.
-  upiId: "",
+  upiId: "guptasaurabh98765-2@oksbi",
   upiName: "Sachin & Muskan",
 
   // Love-story timeline

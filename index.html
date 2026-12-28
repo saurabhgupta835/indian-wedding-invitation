@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228w" />
+<link rel="stylesheet" href="styles.css?v=20261228x" />
 </head>
 <body>
 
@@ -277,7 +277,15 @@
       <div class="shagun-seal" aria-hidden="true">✦</div>
       <p class="section-text">If you wish to bless the couple with shagun, you may send it via UPI.</p>
       <p class="upi-id" id="upiId"></p>
-      <button class="btn" id="copyUpiBtn" type="button">Copy UPI ID</button>
+      <div class="shagun-amounts" role="group" aria-label="Shagun amount">
+        <button type="button" class="amt" data-amt="101">₹101</button>
+        <button type="button" class="amt" data-amt="501">₹501</button>
+        <button type="button" class="amt" data-amt="1100">₹1100</button>
+        <button type="button" class="amt" data-amt="2100">₹2100</button>
+      </div>
+      <input type="number" id="shagunAmount" inputmode="numeric" min="1" placeholder="Enter amount (₹) — or leave blank" aria-label="Shagun amount in rupees" />
+      <button class="btn" id="payUpiBtn" type="button">📱 Send Shagun via GPay / UPI</button>
+      <button class="btn btn-ghost" id="copyUpiBtn" type="button">Copy UPI ID</button>
       <p class="rsvp-note" id="upiNote" role="status"></p>
     </div>
   </section>
@@ -376,8 +384,8 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261228w"></script>
-<script src="voice.js?v=20261228w"></script>
-<script src="script.js?v=20261228w"></script>
+<script src="config.js?v=20261228x"></script>
+<script src="voice.js?v=20261228x"></script>
+<script src="script.js?v=20261228x"></script>
 </body>
 </html>

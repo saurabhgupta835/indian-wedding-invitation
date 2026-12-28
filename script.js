@@ -1053,3 +1053,31 @@ if ("serviceWorker" in navigator) {
     });
   }
 })();
+
+/* ═══ Digital shagun: open GPay/UPI app with amount ═══ */
+(function () {
+  const payBtn = document.getElementById("payUpiBtn");
+  if (!payBtn) return;
+  const cfg = window.WEDDING_CONFIG || {};
+  const amtInput = document.getElementById("shagunAmount");
+  document.querySelectorAll(".amt").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".amt").forEach((x) => x.classList.toggle("active", x === b));
+    if (amtInput) amtInput.value = b.dataset.amt;
+  }));
+  if (amtInput) amtInput.addEventListener("input", () =>
+    document.querySelectorAll(".amt").forEach((x) => x.classList.toggle("active", x.dataset.amt === amtInput.value)));
+  payBtn.addEventListener("click", () => {
+    const pa = cfg.upiId || "guptasaurabh98765-2@oksbi";
+    const amt = amtInput && amtInput.value ? parseFloat(amtInput.value) : 0;
+    let url = "upi://pay?pa=" + encodeURIComponent(pa) +
+      "&pn=" + encodeURIComponent(cfg.upiName || "Sachin & Muskan") +
+      "&tn=" + encodeURIComponent("Shagun for Muskan & Sachin Wedding") + "&cu=INR";
+    if (amt > 0) url += "&am=" + amt.toFixed(2);
+    const note = document.getElementById("upiNote");
+    if (note) note.textContent = "Opening your UPI app… enter amount and pay 🙏";
+    window.location.href = url;
+    setTimeout(() => {
+      if (note && !document.hidden) note.textContent = "App didn't open? Copy the UPI ID above and pay in GPay/PhonePe/Paytm.";
+    }, 2500);
+  });
+})();
