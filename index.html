@@ -12,16 +12,16 @@
 <meta property="og:description" content="Thursday, 13 May 2027 · Baghua. Slide to unfold our invitation." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sachinwedsmuskan.duckdns.org/" />
-<meta property="og:image" content="https://sachinwedsmuskan.duckdns.org/og.svg" />
+<meta property="og:image" content="https://sachinwedsmuskan.duckdns.org/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#9d1b2e" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon.svg" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%235c0e14'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23e9c46a' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228z22" />
+<link rel="stylesheet" href="styles.css?v=20261228z24" />
 </head>
 <body>
 <div id="royalLoader" aria-hidden="true"><div class="loader-om">॥ श्री गणेशाय नमः ॥</div><div class="loader-names">Muskan ♥ Sachin</div><div class="loader-sub">Shubh Vivah · 13 May 2027</div></div>
@@ -65,9 +65,6 @@
 
 <!-- Music toggle -->
 <button id="langBtn" type="button" aria-label="Switch language Hindi English" hidden>हिं</button>
-<button id="themeBtn" type="button" aria-label="Toggle night theme" aria-pressed="false" hidden>
-  <span aria-hidden="true">☾</span>
-</button>
 <button id="muteBtn" type="button" aria-label="Mute all sound" aria-pressed="false" hidden><span>🔊</span></button>
 <button id="musicBtn" type="button" aria-label="Toggle music" aria-pressed="false" hidden>
   <span class="music-icon" aria-hidden="true">♪</span>
@@ -162,22 +159,6 @@
     <div class="map-embed"><iframe title="Wedding venue map - Sachin's House, Baghua" src="https://www.google.com/maps?q=26.8659783,83.084822&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </section>
 
-  <!-- ══════════ OUR MEMORIES ══════════ -->
-  <section class="section reveal" id="memories">
-    <p class="eyebrow" data-en="Parivaar ke saath" data-hi="परिवार के साथ">Parivaar ke saath</p>
-    <h3 class="section-title" data-en="Parivaar ki Yaadein" data-hi="परिवार की यादें">Parivaar ki Yaadein</h3>
-    <div class="gallery" id="gallery"></div>
-    <p class="section-text small">Tap a card to view it larger. Replace these illustrated cards with your photos in <code>config.js</code>.</p>
-  </section>
-
-
-  <!-- ══════════ RISHTA STORY ══════════ -->
-  <section class="section reveal" id="story">
-    <p class="eyebrow" data-en="Bado ke aashirwad se" data-hi="बड़ों के आशीर्वाद से">Bado ke aashirwad se</p>
-    <h3 class="section-title" data-en="Do Parivaar, Ek Rishta" data-hi="दो परिवार, एक रिश्ता">Do Parivaar, Ek Rishta</h3>
-    <div class="timeline" id="timeline"></div>
-  </section>
-
   <!-- ══════════ CELEBRATIONS ══════════ -->
   <section class="section reveal" id="celebrations">
     <p class="eyebrow" data-en="Teen din ke karyakram" data-hi="तीन दिन का उत्सव">Teen din ke karyakram</p>
@@ -186,6 +167,53 @@
   </section>
 
   <!-- ══════════ RSVP ══════════ -->
+  <section class="section reveal" id="rsvp">
+    <p class="eyebrow" data-en="Kripya batayein" data-hi="कृपया उत्तर दें">Kripya batayein</p>
+    <h3 class="section-title" data-en="Aap aa rahe hain? Batayein 🙏" data-hi="क्या आप आ रहे हैं? बताएं 🙏">Aap aa rahe hain? Batayein 🙏</h3>
+    <form id="rsvpForm" class="rsvp-form">
+      <label>Your name
+        <input type="text" id="rsvpName" placeholder="e.g. Sharma Family" autocomplete="name" required />
+      </label>
+      <label>Guests attending
+        <select id="rsvpGuests">
+          <option value="1">1 guest</option>
+          <option value="2" selected>2 guests</option>
+          <option value="3">3 guests</option>
+          <option value="4">4 guests</option>
+          <option value="5+">5+ guests</option>
+        </select>
+      </label>
+      <fieldset class="rsvp-choice">
+        <legend>Will you join us?</legend>
+        <label><input type="radio" name="attending" value="Joyfully accepts" checked /> Joyfully accepts</label>
+        <label><input type="radio" name="attending" value="Regretfully declines" /> Regretfully declines</label>
+      </fieldset>
+      <fieldset class="rsvp-functions"><legend>Which functions will you attend?</legend>
+        <label><input type="checkbox" name="fn" value="Shubh Haldi (12 May)" checked /> Haldi</label>
+        <label><input type="checkbox" name="fn" value="Shubh Vivah (13 May)" checked /> Vivah</label>
+        <label><input type="checkbox" name="fn" value="Milan evam Vidai (14 May)" /> Vidai</label>
+        <label><input type="checkbox" name="fn" value="Bahu Bhoj (14 May)" /> Bahu Bhoj</label>
+      </fieldset>
+      <button class="btn btn-wide" type="submit">WhatsApp par bhejein</button>
+      <p class="rsvp-note" id="rsvpNote" role="status"></p>
+    </form>
+  </section>
+
+  <!-- ══════════ OUR MEMORIES ══════════ -->
+  <section class="section reveal" id="memories">
+    <p class="eyebrow" data-en="Parivaar ke saath" data-hi="परिवार के साथ">Parivaar ke saath</p>
+    <h3 class="section-title" data-en="Parivaar ki Yaadein" data-hi="परिवार की यादें">Parivaar ki Yaadein</h3>
+    <div class="gallery" id="gallery"></div>
+    <p class="section-text small">Tap a card to view it larger. Replace these illustrated cards with your photos in <code>config.js</code>.</p>
+  </section>
+
+  <!-- ══════════ RISHTA STORY ══════════ -->
+  <section class="section reveal" id="story">
+    <p class="eyebrow" data-en="Bado ke aashirwad se" data-hi="बड़ों के आशीर्वाद से">Bado ke aashirwad se</p>
+    <h3 class="section-title" data-en="Do Parivaar, Ek Rishta" data-hi="दो परिवार, एक रिश्ता">Do Parivaar, Ek Rishta</h3>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
   <!-- ══════════ SHAADI FUN ZONE ══════════ -->
   <section class="section reveal" id="funzone">
     <p class="eyebrow" data-en="Apni team chunein" data-hi="अपनी टीम चुनें">Apni team chunein</p>
@@ -228,38 +256,6 @@
     <button class="btn" id="bandBtn" type="button">🎺 Baraat Band Bajao!</button>
   </section>
 
-  <section class="section reveal" id="rsvp">
-    <p class="eyebrow" data-en="Kripya batayein" data-hi="कृपया उत्तर दें">Kripya batayein</p>
-    <h3 class="section-title">Aap aa rahe hain? Batayein 🙏</h3>
-    <form id="rsvpForm" class="rsvp-form">
-      <label>Your name
-        <input type="text" id="rsvpName" placeholder="e.g. Sharma Family" autocomplete="name" required />
-      </label>
-      <label>Guests attending
-        <select id="rsvpGuests">
-          <option value="1">1 guest</option>
-          <option value="2" selected>2 guests</option>
-          <option value="3">3 guests</option>
-          <option value="4">4 guests</option>
-          <option value="5+">5+ guests</option>
-        </select>
-      </label>
-      <fieldset class="rsvp-choice">
-        <legend>Will you join us?</legend>
-        <label><input type="radio" name="attending" value="Joyfully accepts" checked /> Joyfully accepts</label>
-        <label><input type="radio" name="attending" value="Regretfully declines" /> Regretfully declines</label>
-      </fieldset>
-      <fieldset class="rsvp-functions"><legend>Which functions will you attend?</legend>
-        <label><input type="checkbox" name="fn" value="Shubh Haldi (12 May)" checked /> Haldi</label>
-        <label><input type="checkbox" name="fn" value="Shubh Vivah (13 May)" checked /> Vivah</label>
-        <label><input type="checkbox" name="fn" value="Milan evam Vidai (14 May)" /> Vidai</label>
-        <label><input type="checkbox" name="fn" value="Bahu Bhoj (14 May)" /> Bahu Bhoj</label>
-      </fieldset>
-      <button class="btn btn-wide" type="submit">WhatsApp par bhejein</button>
-      <p class="rsvp-note" id="rsvpNote" role="status"></p>
-    </form>
-  </section>
-
 
   <!-- ══════════ WISHES WALL ══════════ -->
   <section class="section reveal" id="wishes">
@@ -299,8 +295,8 @@
 
   <!-- ══════════ SHARE HUB ══════════ -->
   <section class="section reveal" id="shareHub">
-    <p class="eyebrow">Khushi baantein</p>
-    <h3 class="section-title">📲 Status lagayein, Share karein</h3>
+    <p class="eyebrow" data-en="Khushi baantein" data-hi="खुशी बाँटें">Khushi baantein</p>
+    <h3 class="section-title" data-en="📲 Status lagayein, Share karein" data-hi="📲 स्टेटस लगाएं, शेयर करें">📲 Status lagayein, Share karein</h3>
     <p class="section-text">Ek tap mein status lagayein ya family ko bhejein.</p>
     <div class="share-main">
       <button class="btn share-big wa" id="waStatusBtn" type="button">💬 WhatsApp Status par lagayein</button>
@@ -308,7 +304,7 @@
       <button class="btn btn-ghost share-big" id="shareHubBtn" type="button">🔗 Share karein</button>
     </div>
     <details class="share-more">
-      <summary>More options ▾</summary>
+      <summary>More options, posters &amp; QR ▾</summary>
       <div class="canva-posters">
         <figure><img data-poster="royalStatus" alt="Royal WhatsApp status poster" loading="lazy" decoding="async" /><figcaption>Royal Status</figcaption><button class="btn btn-ghost" type="button" data-download-poster="royalStatus">⬇️ Download</button></figure>
         <figure><img data-poster="simpleInvite" alt="Wedding invitation card poster" loading="lazy" decoding="async" /><figcaption>Invitation Card</figcaption><button class="btn btn-ghost" type="button" data-download-poster="simpleInvite">⬇️ Download</button></figure>
@@ -341,6 +337,20 @@
         <a class="btn btn-ghost" id="fbShare" target="_blank" rel="noopener">📘 Facebook</a>
         <a class="btn btn-ghost" id="xShare" target="_blank" rel="noopener">𝕏 Post</a>
       </div>
+      <div class="share-tools">
+        <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&color=5c0e14&bgcolor=fff8ec&data=https%3A%2F%2Fsachinwedsmuskan.duckdns.org%2F" alt="QR code for the wedding invitation link" loading="lazy" decoding="async" />
+        <p class="dhol-sub">Scan to open the invitation</p>
+        <button class="btn btn-ghost" id="downloadCardBtn" type="button">Download Save-the-Date card</button>
+        <button class="btn btn-ghost" id="allCalendarBtn" type="button">Add all functions to calendar</button>
+        <div class="guest-gen">
+          <p class="dhol-title">💌 Personalised guest link</p>
+          <input type="text" id="guestNameInput" placeholder="e.g. Sharma Family" autocomplete="off" />
+          <button class="btn btn-ghost" id="guestLinkBtn" type="button">Copy link for this guest</button>
+          <p class="rsvp-note" id="guestLinkNote" role="status"></p>
+        </div>
+        <button class="btn" id="copyInviteBtn" type="button">Copy WhatsApp invite message</button>
+        <p class="rsvp-note" id="copyInviteNote" role="status"></p>
+      </div>
       <p class="dhol-title" style="margin-top:1.2rem">📷 Your shaadi photos</p>
       <p class="section-text">Add your photos here and share them with family.</p>
       <input type="file" id="guestPhotos" accept="image/*" multiple hidden />
@@ -353,26 +363,12 @@
   <!-- ══════════ THANK YOU ══════════ -->
   <section class="section thankyou reveal">
     <div class="divider" aria-hidden="true"><span></span>❦<span></span></div>
-    <h3 class="thankyou-title">Dhanyavaad 🙏</h3>
+    <h3 class="thankyou-title" data-en="Dhanyavaad 🙏" data-hi="धन्यवाद 🙏">Dhanyavaad 🙏</h3>
     <p class="section-text">
       We can't wait to celebrate with you.<br />
       <strong><span data-bind="bride">Muskan</span> &amp; <span data-bind="groom">Sachin</span></strong>
     </p>
     <p class="hashtag" data-bind="hashtag">#SachinWedsMuskan</p>
-    <div class="share-tools">
-      <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&color=5c0e14&bgcolor=fff8ec&data=https%3A%2F%2Fsachinwedsmuskan.duckdns.org%2F" alt="QR code for the wedding invitation link" loading="lazy" decoding="async" />
-      <p class="dhol-sub">Scan to open the invitation</p>
-      <button class="btn btn-ghost" id="downloadCardBtn" type="button">Download Save-the-Date card</button>
-      <button class="btn btn-ghost" id="allCalendarBtn" type="button">Add all functions to calendar</button>
-      <div class="guest-gen">
-        <p class="dhol-title">💌 Personalised guest link</p>
-        <input type="text" id="guestNameInput" placeholder="e.g. Sharma Family" autocomplete="off" />
-        <button class="btn btn-ghost" id="guestLinkBtn" type="button">Copy link for this guest</button>
-        <p class="rsvp-note" id="guestLinkNote" role="status"></p>
-      </div>
-      <button class="btn" id="copyInviteBtn" type="button">Copy WhatsApp invite message</button>
-      <p class="rsvp-note" id="copyInviteNote" role="status"></p>
-    </div>
     <button class="btn btn-ghost share-btn" id="shareBtn" type="button">Share this invitation</button>
   </section>
 
@@ -400,8 +396,8 @@
   </figure>
 </div>
 
-<script defer src="config.js?v=20261228z22"></script>
-<script defer src="royal.js?v=20261228z22"></script>
-<script defer src="script.js?v=20261228z22"></script>
+<script defer src="config.js?v=20261228z24"></script>
+<script defer src="royal.js?v=20261228z24"></script>
+<script defer src="script.js?v=20261228z24"></script>
 </body>
 </html>

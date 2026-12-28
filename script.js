@@ -161,7 +161,6 @@
     document.body.classList.remove("locked");
     $("#musicBtn").hidden = false;
     const mb=$("#muteBtn"); if(mb) mb.hidden=false;
-    $("#themeBtn").hidden = false;
     $("#bottomNav").hidden = false;
     startPetals();
     burstPetals(36);
@@ -472,15 +471,8 @@
     }
   });
 
-  /* ── Night theme ──────────────────────────────────── */
-  const themeBtn = $("#themeBtn");
-  if (localStorage.getItem("wedding-theme") === "night") document.body.classList.add("night");
-  themeBtn.addEventListener("click", () => {
-    const night = document.body.classList.toggle("night");
-    themeBtn.setAttribute("aria-pressed", String(night));
-    themeBtn.querySelector("span").textContent = night ? "☀" : "☾";
-    try { localStorage.setItem("wedding-theme", night ? "night" : "day"); } catch {}
-  });
+  /* Clear any previously saved dark theme */
+  try { localStorage.removeItem("wedding-theme"); } catch {}
 
   /* ── Bottom nav active section ────────────────────── */
   const navLinks = $$("#bottomNav a");
@@ -736,7 +728,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z22"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z24"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1125,17 +1117,6 @@ if ("serviceWorker" in navigator) {
       });
     },{passive:true});
   }
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    setInterval(()=>{
-      if(document.hidden) return;
-      const d=document.createElement("span"); d.className="gold-dust";
-      d.style.left=(Math.random()*100)+"vw";
-      const s=3+Math.random()*5; d.style.width=s+"px"; d.style.height=s+"px";
-      d.style.animationDuration=(5+Math.random()*5)+"s";
-      document.body.appendChild(d);
-      setTimeout(()=>d.remove(),10500);
-    },1300);
-  }
 })();
 
 /* ═══ Animation upgrades ═══ */
@@ -1190,8 +1171,7 @@ if ("serviceWorker" in navigator) {
     const v=Math.max(-7,Math.min(7,(scrollY-lastY)*.35)); lastY=scrollY;
     document.documentElement.style.setProperty("--sway",v+"deg");
   },{passive:true});
-  /* Tap sparkle + touch trail */
-  let lastTrail=0;
+  /* Tap sparkle */
   document.addEventListener("pointerdown",e=>{
     if(reduced) return;
     for(let i=0;i<10;i++){
@@ -1201,15 +1181,6 @@ if ("serviceWorker" in navigator) {
       s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d+"px");
       document.body.appendChild(s); setTimeout(()=>s.remove(),900);
     }
-  },{passive:true});
-  document.addEventListener("pointermove",e=>{
-    if(reduced||e.pointerType==="mouse"&&e.buttons===0) {
-      if(e.pointerType!=="touch") return;
-    }
-    const now=Date.now(); if(now-lastTrail<70) return; lastTrail=now;
-    const d=document.createElement("span"); d.className="trail-dot";
-    d.style.left=e.clientX+"px"; d.style.top=e.clientY+"px";
-    document.body.appendChild(d); setTimeout(()=>d.remove(),820);
   },{passive:true});
   /* Scratch sparkle trail */
   const sc=document.getElementById("scratchCanvas");
@@ -1257,7 +1228,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z22"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z24"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1304,7 +1275,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z22"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z24"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1327,18 +1298,10 @@ if ("serviceWorker" in navigator) {
 
 /* ═══ Polish upgrades ═══ */
 (function(){
-  /* Dark royal default only when guest has not chosen a theme */
-  if(!localStorage.getItem("wedding-theme")) document.body.classList.add("night");
-  /* Sticky mini header */
-  const mh=document.createElement("div"); mh.className="mini-header";
-  mh.textContent="Muskan ♥ Sachin · 13 May 2027"; document.body.appendChild(mh);
   /* Back to top diya */
   const bt=document.createElement("button"); bt.className="back-top"; bt.type="button";
   bt.textContent="🪔"; bt.setAttribute("aria-label","Upar jayein"); document.body.appendChild(bt);
   bt.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
-  /* Progress diya */
-  const pd=document.createElement("div"); pd.className="progress-diya"; pd.textContent="🪔";
-  pd.setAttribute("aria-hidden","true"); document.body.appendChild(pd);
   /* Section dots */
   const secs=[...document.querySelectorAll("section[id]")].slice(0,9);
   const dots=document.createElement("div"); dots.className="section-dots";
@@ -1350,10 +1313,7 @@ if ("serviceWorker" in navigator) {
   });
   document.body.appendChild(dots);
   addEventListener("scroll",()=>{
-    mh.classList.toggle("show",scrollY>innerHeight*.35);
     bt.classList.toggle("show",scrollY>innerHeight*1.4);
-    const max=document.documentElement.scrollHeight-innerHeight;
-    pd.style.left=(max>0?(scrollY/max)*100:0)+"%";
     let current=0;
     secs.forEach((sec,i)=>{ if(sec.getBoundingClientRect().top<innerHeight*.45) current=i; });
     [...dots.children].forEach((d,i)=>d.classList.toggle("active",i===current));
@@ -1389,14 +1349,14 @@ if ("serviceWorker" in navigator) {
   });
 })();
 
-/* ═══ One floating menu: sound, music, theme, language, top ═══ */
+/* ═══ One floating menu: sound, music, language, top ═══ */
 (function(){
   const wrap=document.createElement("div"); wrap.className="fab-wrap";
   const menu=document.createElement("div"); menu.className="fab-menu";
   const main=document.createElement("button"); main.type="button"; main.className="fab-main";
   main.textContent="✦"; main.setAttribute("aria-label","Menu kholein");
-  const labels={muteBtn:"🔊 Sound",musicBtn:"🎵 Music",themeBtn:"🌙 Theme",langBtn:"हिं / EN"};
-  ["muteBtn","musicBtn","themeBtn","langBtn"].forEach(id=>{
+  const labels={muteBtn:"🔊 Sound",musicBtn:"🎵 Music",langBtn:"हिं / EN"};
+  ["muteBtn","musicBtn","langBtn"].forEach(id=>{
     const b=document.getElementById(id); if(!b) return;
     b.hidden=false; b.dataset.fabLabel=labels[id];
     const orig=b.textContent.trim();
