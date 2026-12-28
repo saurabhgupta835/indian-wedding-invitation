@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z11"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z12"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;

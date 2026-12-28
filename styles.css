@@ -888,3 +888,6 @@ body.opened .drape-r{transform:scaleX(-1) translateX(-46%)!important;}
 @keyframes barDance{from{height:6px;}to{height:26px;}}
 .garland,.marigold-string{transform:rotate(var(--sway,0deg));}
 @media (prefers-reduced-motion:reduce){.mandala,.gallery img,.hero .baraat span,.peacock-float,.shagun-card{animation:none!important;}.hero-names .ltr{opacity:1;transform:none;animation:none;}}
+.hero-names .ltr{background:linear-gradient(180deg,#ffeeb0,#d4af37 60%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.peacock-float{bottom:178px!important;z-index:96;}
+.hero .baraat{order:20;margin-top:.4rem;}
