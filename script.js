@@ -25,9 +25,9 @@
       .toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })
       .toUpperCase();
   }
-  $("#mapsBtn").href =
-    "https://www.google.com/maps/search/?api=1&query=" +
-    encodeURIComponent(cfg.mapsQuery || cfg.venueAddress || cfg.city || "");
+  $("#mapsBtn").href = cfg.mapsUrl ||
+    ("https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(cfg.mapsQuery || cfg.venueAddress || cfg.city || ""));
 
   /* Guest personalisation: ?to=Sharma+Family */
   const guest = new URLSearchParams(location.search).get("to");
