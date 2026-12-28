@@ -891,3 +891,6 @@ body.opened .drape-r{transform:scaleX(-1) translateX(-46%)!important;}
 .hero-names .ltr{background:linear-gradient(180deg,#ffeeb0,#d4af37 60%,#b8860b);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
 .peacock-float{bottom:178px!important;z-index:96;}
 .hero .baraat{order:20;margin-top:.4rem;}
+.cover-names{background:linear-gradient(100deg,#7a1f2b,#b8860b 45%,#7a1f2b)!important;-webkit-background-clip:text!important;background-clip:text!important;}
+.cover-names em{-webkit-text-fill-color:#7a1f2b!important;color:#7a1f2b!important;}
+.peacock-float{font-size:40px!important;}
