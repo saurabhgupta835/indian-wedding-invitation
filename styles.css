@@ -940,3 +940,6 @@ body.opened .drape-r{transform:scaleX(-1) translateX(-46%)!important;}
 @keyframes marigoldFall{to{transform:translateY(105vh) rotate(300deg);opacity:.15;}}
 @media(max-width:640px){.section-dots{display:none;}.mini-header{font-size:.82rem;}}
 @media (prefers-reduced-motion:reduce){.diya::after,.count-box::before,.hero-names{animation:none!important;}}
+body.night .canva-card figcaption{color:#ffe9b0!important;}
+body.night .btn-ghost{color:#ffe9b0!important;border-color:#d4af37!important;background:rgba(74,8,16,.55)!important;}
+.cover .cover-date,.cover .eyebrow,.cover p{color:#5c0e14!important;text-shadow:none!important;font-weight:600;}
