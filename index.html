@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228z30" />
+<link rel="stylesheet" href="styles.css?v=20261228z31" />
 </head>
 <body>
 <div id="royalLoader" aria-hidden="true"><div class="loader-om">॥ श्री गणेशाय नमः ॥</div><div class="loader-names">Muskan ♥ Sachin</div><div class="loader-sub">Shubh Vivah · 13 May 2027</div></div>
@@ -281,6 +281,46 @@
       <button class="btn share-big" id="waShareBtn" type="button">📩 WhatsApp par bhejein</button>
       <button class="btn btn-ghost share-big" id="shareHubBtn" type="button">🔗 Share / Copy Link</button>
     </div>
+
+    <!-- ══════════ STATUS & STORY MAKER (?status=1) ══════════ -->
+    <div class="studio-card" id="statusStudio">
+      <p class="dhol-title">🎨 Status &amp; Story Maker</p>
+      <p class="dhol-sub">Choose exact WhatsApp or Instagram size, pick a style or add your photo, and post in 1 tap!</p>
+
+      <p class="studio-label">1. Choose Platform &amp; Size</p>
+      <div class="studio-pills" id="studioSizePills" role="group" aria-label="Status size">
+        <button type="button" class="studio-pill active" data-size="story">💬 WA Status / IG Story (9:16)</button>
+        <button type="button" class="studio-pill" data-size="square">🟦 IG Post (1:1)</button>
+        <button type="button" class="studio-pill" data-size="dp">⭕ Profile DP</button>
+      </div>
+
+      <p class="studio-label">2. Choose Design</p>
+      <div class="studio-pills" id="studioTplPills" role="group" aria-label="Status template">
+        <button type="button" class="studio-pill active" data-tpl="royal">👑 Royal Doors</button>
+        <button type="button" class="studio-pill" data-tpl="countdown">⏳ Countdown</button>
+        <button type="button" class="studio-pill" data-tpl="haldi">🌼 Haldi</button>
+        <button type="button" class="studio-pill" data-tpl="vivah">💍 Vivah</button>
+        <button type="button" class="studio-pill" data-tpl="photo">📸 My Photo Frame</button>
+      </div>
+
+      <input type="file" id="studioPhotoIn" accept="image/*" hidden />
+      <button class="btn btn-ghost" id="studioPhotoBtn" type="button" hidden>📷 Choose Your Photo</button>
+      <input type="text" id="studioFrom" class="studio-input" placeholder="Optional: Your name (e.g. From Sharma Family)" maxlength="42" autocomplete="off" />
+
+      <div class="studio-preview-wrap">
+        <canvas id="studioCanvas" width="1080" height="1920" aria-label="Live status poster preview"></canvas>
+      </div>
+
+      <div class="share-main" style="margin-top:.8rem">
+        <button class="btn share-big wa" id="studioWaBtn" type="button">💬 Post on WhatsApp Status</button>
+        <button class="btn share-big ig" id="studioIgBtn" type="button">📸 Post on Instagram</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="studioDlBtn" type="button">⬇️ Save Image</button>
+        <button class="btn btn-ghost" id="studioLinkBtn" type="button">🔗 Copy Maker Link</button>
+      </div>
+      <p class="rsvp-note" id="studioNote" role="status"></p>
+    </div>
     <details class="share-more">
       <summary>Posters, IG Caption, QR &amp; Guest Link ▾</summary>
       <div class="canva-posters">
@@ -345,7 +385,7 @@
   </figure>
 </div>
 
-<script defer src="config.js?v=20261228z30"></script>
-<script defer src="script.js?v=20261228z30"></script>
+<script defer src="config.js?v=20261228z31"></script>
+<script defer src="script.js?v=20261228z31"></script>
 </body>
 </html>

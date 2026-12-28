@@ -173,9 +173,15 @@
     setTimeout(() => cover.remove(), 1600);
   }
   $("#openBtn").addEventListener("click", openInvitation);
-  /* Preview/demo link: ?open=1 skips the cover */
-  if (new URLSearchParams(location.search).get("open") === "1") {
-    setTimeout(openInvitation, 350);
+  /* Preview/demo link: ?open=1 or ?status=1 skips the cover */
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("open") === "1" || qs.get("status") === "1") {
+    setTimeout(() => {
+      openInvitation();
+      if (qs.get("status") === "1") {
+        setTimeout(() => document.getElementById("statusStudio")?.scrollIntoView({ behavior: "smooth", block: "center" }), 700);
+      }
+    }, 350);
   }
   knob.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
@@ -941,6 +947,160 @@ if ("serviceWorker" in navigator) {
   }
   on("igCaptionBtn", () => copyText("Two families, one celebration ❤️✨\nMuskan ♥ Sachin · 13 May 2027 · Baghua, UP\nInvite link in bio 💌\n#SachinWedsMuskan #IndianWedding #ShubhVivah", "Instagram caption copied!"));
   on("copyLinkBtn", () => copyText(myLink, "Link copied!"));
+
+  /* ── Status & Story Maker (?status=1) ── */
+  const sc = document.getElementById("studioCanvas");
+  if (sc) {
+    const ctx = sc.getContext("2d");
+    const sNote = document.getElementById("studioNote");
+    const fromIn = document.getElementById("studioFrom");
+    const photoIn = document.getElementById("studioPhotoIn");
+    const photoBtn = document.getElementById("studioPhotoBtn");
+    let size = "story", tpl = "royal", userImg = null, royalImg = null;
+
+    const loadImg = (src) => new Promise((res) => {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+    });
+    loadImg("assets/royalStatus.jpg").then((im) => { royalImg = im; drawStudio(); });
+
+    function drawCoverImg(im, w, h) {
+      const ir = im.width / im.height, cr = w / h;
+      let sx = 0, sy = 0, sw = im.width, sh = im.height;
+      if (ir > cr) { sw = im.height * cr; sx = (im.width - sw) / 2; }
+      else { sh = im.width / cr; sy = (im.height - sh) / 2; }
+      ctx.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+    }
+
+    function drawStudio() {
+      const w = 1080, h = size === "story" ? 1920 : 1080;
+      if (sc.width !== w || sc.height !== h) { sc.width = w; sc.height = h; }
+      sc.classList.toggle("is-square", size === "square");
+      sc.classList.toggle("is-dp", size === "dp");
+      ctx.clearRect(0, 0, w, h);
+
+      const bgColors = {
+        royal: ["#5c0e14", "#2b060a"],
+        countdown: ["#6d101c", "#2b060a"],
+        haldi: ["#d99311", "#6b3806"],
+        vivah: ["#8e1220", "#3d0810"],
+        photo: ["#4a0810", "#220408"],
+      };
+      const [c1, c2] = bgColors[tpl] || bgColors.royal;
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, c1); g.addColorStop(1, c2);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+      if (tpl === "royal" && royalImg) {
+        drawCoverImg(royalImg, w, h);
+        const shade = ctx.createLinearGradient(0, h * 0.68, 0, h);
+        shade.addColorStop(0, "rgba(43,6,10,0)"); shade.addColorStop(1, "rgba(43,6,10,0.82)");
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, w, h);
+      } else if (tpl === "photo" && userImg) {
+        drawCoverImg(userImg, w, h);
+        const shade = ctx.createLinearGradient(0, 0, 0, h);
+        shade.addColorStop(0, "rgba(43,6,10,0.52)");
+        shade.addColorStop(0.28, "rgba(43,6,10,0.05)");
+        shade.addColorStop(0.7, "rgba(43,6,10,0.1)");
+        shade.addColorStop(1, "rgba(43,6,10,0.82)");
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, w, h);
+      }
+
+      /* Outer & inner gold border (circle-safe for DP) */
+      ctx.strokeStyle = "#e9c46a";
+      if (size === "dp") {
+        ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(540, 540, 515, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(540, 540, 486, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.lineWidth = 12; ctx.strokeRect(36, 36, w - 72, h - 72);
+        ctx.lineWidth = 3; ctx.strokeRect(56, 56, w - 112, h - 112);
+      }
+
+      ctx.textAlign = "center";
+      const safeTop = size === "story" ? 210 : 140;
+      const safeBot = size === "story" ? h - 220 : h - 115;
+
+      if (tpl === "photo") {
+        ctx.fillStyle = "#ffe9b0"; ctx.font = "bold 44px Georgia, serif";
+        ctx.fillText("॥ शुभ विवाह ॥", w / 2, safeTop);
+        ctx.font = "italic bold 78px Georgia, serif"; ctx.fillStyle = "#fff8ec";
+        ctx.fillText("Muskan ♥ Sachin", w / 2, safeBot - 95);
+        ctx.font = "38px Georgia, serif"; ctx.fillStyle = "#f3d27a";
+        ctx.fillText("13 May 2027 · #SachinWedsMuskan", w / 2, safeBot - 35);
+      } else if (tpl !== "royal") {
+        ctx.fillStyle = "#f3d27a"; ctx.font = "44px Georgia, serif";
+        ctx.fillText("॥ श्री गणेशाय नमः ॥", w / 2, safeTop);
+        const titles = {
+          countdown: [daysLeft() + " Days To Go!", "Muskan ♥ Sachin", "Thursday, 13 May 2027", "Baghua, Uttar Pradesh"],
+          haldi: ["Shubh Haldi", "Wednesday, 12 May 2027", "Haldi, Marigolds & Blessings", "Sachin's House, Baghua"],
+          vivah: ["Shubh Vivah", "Thursday, 13 May 2027", "Muskan & Sachin", "Sachin's House, Baghua"],
+        }[tpl];
+        ctx.fillStyle = "#fff8ec"; ctx.font = "italic bold 96px Georgia, serif";
+        ctx.fillText(titles[0], w / 2, h * 0.42);
+        ctx.fillStyle = "#f3d27a"; ctx.font = "bold 54px Georgia, serif";
+        ctx.fillText(titles[1], w / 2, h * 0.51);
+        ctx.fillStyle = "#fff8ec"; ctx.font = "42px Georgia, serif";
+        ctx.fillText(titles[2], w / 2, h * 0.59);
+        ctx.fillText(titles[3], w / 2, h * 0.65);
+        ctx.fillStyle = "#f3d27a"; ctx.font = "38px Georgia, serif";
+        ctx.fillText("#SachinWedsMuskan", w / 2, safeBot - 45);
+      }
+
+      const fromTxt = fromIn && fromIn.value.trim();
+      if (fromTxt) {
+        ctx.fillStyle = "#ffe9b0"; ctx.font = "bold 38px Georgia, serif";
+        ctx.fillText("With love: " + fromTxt, w / 2, safeBot + 22);
+      } else if (tpl === "royal") {
+        ctx.fillStyle = "#f3d27a"; ctx.font = "32px Georgia, serif";
+        ctx.fillText("sachinwedsmuskan.duckdns.org", w / 2, safeBot + 28);
+      }
+    }
+
+    document.querySelectorAll("#studioSizePills .studio-pill").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#studioSizePills .studio-pill").forEach((x) => x.classList.toggle("active", x === b));
+      size = b.dataset.size; drawStudio();
+    }));
+    document.querySelectorAll("#studioTplPills .studio-pill").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("#studioTplPills .studio-pill").forEach((x) => x.classList.toggle("active", x === b));
+      tpl = b.dataset.tpl;
+      if (photoBtn) photoBtn.hidden = tpl !== "photo";
+      if (tpl === "photo" && !userImg && photoIn) photoIn.click();
+      drawStudio();
+    }));
+    if (photoBtn && photoIn) photoBtn.addEventListener("click", () => photoIn.click());
+    if (photoIn) photoIn.addEventListener("change", () => {
+      const f = photoIn.files && photoIn.files[0]; if (!f) return;
+      loadImg(URL.createObjectURL(f)).then((im) => { if (im) { userImg = im; drawStudio(); } });
+    });
+    if (fromIn) fromIn.addEventListener("input", drawStudio);
+
+    async function exportStudio(targetLabel, dlOnly) {
+      const fname = "muskan-sachin-" + size + "-" + tpl + ".jpg";
+      sc.toBlob(async (b) => {
+        if (!b) return;
+        const file = new File([b], fname, { type: "image/jpeg" });
+        if (!dlOnly && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], text: "Muskan ♥ Sachin · 13 May 2027 · #SachinWedsMuskan\n" + SITE, title: "Muskan & Sachin Wedding" });
+            if (sNote) sNote.textContent = "Choose " + targetLabel + "!";
+            return;
+          } catch (e) { if (e && e.name === "AbortError") return; }
+        }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        if (sNote) sNote.textContent = "Image saved! Open " + targetLabel + " to post it.";
+      }, "image/jpeg", 0.92);
+    }
+    on("studioWaBtn", () => exportStudio("WhatsApp → My Status", false));
+    on("studioIgBtn", () => exportStudio("Instagram → Story / Post", false));
+    on("studioDlBtn", () => exportStudio("your gallery", true));
+    on("studioLinkBtn", () => {
+      const u = SITE + "?status=1";
+      copyText(u, "Status Maker link copied: " + u);
+      if (sNote) sNote.textContent = "Status Maker link copied! Share it with family.";
+    });
+    drawStudio();
+  }
 })();
 
 /* ═══ Digital shagun: open GPay/UPI app with amount ═══ */

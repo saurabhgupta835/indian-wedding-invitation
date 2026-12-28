@@ -980,6 +980,44 @@ body.opened .hero .voice-btn{opacity:0;animation:heroFadeUp .75s cubic-bezier(.2
 @media (prefers-reduced-motion:reduce){
   .slide-track::after,.slide-knob,.voice-btn,.scratch-wrap::after,.diya-grid button.lit{animation:none!important;}
 }
+
+/* ═══ STATUS & STORY MAKER ═══ */
+.studio-card{
+  margin:1.6rem auto 0;padding:1.4rem 1.1rem;max-width:520px;text-align:center;
+  border:2px solid rgba(212,175,55,.75);border-radius:24px;
+  background:linear-gradient(180deg,#fffaf0,#fff3da);
+  box-shadow:0 14px 34px rgba(74,8,16,.16),inset 0 0 0 4px rgba(255,248,230,.75);
+}
+.studio-label{
+  font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#9a6b12;margin:1rem 0 .45rem;
+}
+.studio-pills{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;}
+.studio-pill{
+  border:1.5px solid rgba(154,107,18,.75);background:#fffdf7;color:var(--maroon);
+  border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.82rem;font-weight:600;
+  cursor:pointer;min-height:38px;transition:transform .15s ease,background .15s ease;
+}
+.studio-pill.active{
+  background:linear-gradient(180deg,var(--red-bright),var(--red));
+  color:#fff8ec;border-color:rgba(233,196,106,.9);box-shadow:0 6px 16px rgba(157,27,46,.28);
+}
+.studio-input{
+  display:block;width:min(360px,95%);margin:.85rem auto 0;padding:.7rem 1rem;
+  border-radius:999px;border:1.5px solid rgba(201,151,63,.85);background:#fffdf7;
+  font:inherit;font-size:.92rem;text-align:center;color:var(--ink);
+}
+#studioPhotoBtn{margin-top:.75rem;}
+.studio-preview-wrap{
+  margin:1rem auto 0;display:flex;justify-content:center;align-items:center;
+}
+#studioCanvas{
+  width:min(260px,78vw);height:auto;border-radius:18px;
+  border:2.5px solid #d4af37;box-shadow:0 16px 36px rgba(61,8,16,.28);
+  background:#4a0810;
+}
+#studioCanvas.is-square{width:min(290px,82vw);}
+#studioCanvas.is-dp{width:min(260px,76vw);border-radius:50%;}
 .peacock-float{display:none!important;}
 .music-bars{display:none!important;}
 body{padding-bottom:96px;}
