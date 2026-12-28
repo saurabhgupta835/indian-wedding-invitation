@@ -746,3 +746,19 @@
     coverEl.addEventListener("click", kick);
   }
 })();
+
+/* ═══ Always latest version, no manual cache clearing ═══ */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").then((reg) => reg.update()).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (reloaded) return; reloaded = true;
+      /* New version took control: refresh once automatically */
+      if (sessionStorage.getItem("sw-reloaded") !== location.pathname + document.lastModified) {
+        sessionStorage.setItem("sw-reloaded", location.pathname + document.lastModified);
+        location.reload();
+      }
+    });
+  });
+}
