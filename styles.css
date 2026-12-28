@@ -756,3 +756,4 @@ img, iframe, canvas { max-width: 100%; }
   #invite { max-width: 1180px; }
   .hero-names { font-size: 7.6rem; }
 }
+.voice-btn { margin-top: 1.1rem; }

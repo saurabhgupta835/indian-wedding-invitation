@@ -700,3 +700,26 @@
     setTimeout(() => { if (window.__burstPetals) { window.__burstPetals(70); setTimeout(() => window.__burstPetals(70), 450); } }, 650);
   });
 })();
+
+/* ═══ Voice invitation (browser Hindi speech) ═══ */
+(function () {
+  const btn = document.getElementById("voiceInviteBtn");
+  if (!btn) return;
+  const text = "श्री गणेशाय नमः। नमस्कार! बड़ों के आशीर्वाद से, हम आपको मुस्कान और सचिन के शुभ विवाह में सादर आमंत्रित करते हैं। शुभ हल्दी, बुधवार, बारह मई, दो हज़ार सत्ताईस। शुभ विवाह, गुरुवार, तेरह मई, दो हज़ार सत्ताईस। मिलन एवं विदाई और बहू भोज, शुक्रवार, चौदह मई, दो हज़ार सत्ताईस। स्थान: सचिन का घर, बघुआ, उत्तर प्रदेश। आपकी उपस्थिति ही हमारा आशीर्वाद है। कृपया पधारकर नवदंपति को आशीर्वाद दें। धन्यवाद!";
+  let speaking = false;
+  btn.addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) { btn.textContent = "Voice not supported in this browser"; return; }
+    if (speaking) { speechSynthesis.cancel(); speaking = false; btn.textContent = "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "hi-IN"; u.rate = 0.92; u.pitch = 1;
+    const voices = speechSynthesis.getVoices();
+    const hi = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
+    if (hi) u.voice = hi;
+    u.onend = u.onerror = () => { speaking = false; btn.textContent = "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; };
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    speaking = true;
+    btn.textContent = "⏹️ रोकें · Stop voice";
+  });
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+})();
