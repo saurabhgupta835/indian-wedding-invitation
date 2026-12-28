@@ -732,7 +732,7 @@
   let audio = null, speaking = false, playedOnce = false, resumeMusic = false;
   function label() { if (btn) btn.textContent = speaking ? "⏹️ रोकें · Stop voice" : "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; }
   function voiceSrc(){ const l=localStorage.getItem("wedding-voice-lang")||"hi";
-    return l==="en"?(window.__VOICE_EN||window.__VOICE_MP3):l==="bho"?(window.__VOICE_BHO||window.__VOICE_MP3):window.__VOICE_MP3; }
+    return l==="en"?(window.__VOICE_EN||window.__VOICE_MP3):window.__VOICE_MP3; }
   function ensureAudio() {
     const src=voiceSrc();
     if (audio && audio.dataset.src!==src){ audio.pause(); audio=null; speaking=false; }
