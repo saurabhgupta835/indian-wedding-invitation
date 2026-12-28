@@ -319,7 +319,7 @@
     for (let i = 0; i < 34; i++) petals.push(makePetal(false));
     if (!petalRAF) drawPetals();
   }
-  function burstPetals(n) {
+  function burstPetals(n) { window.__burstPetals = burstPetals;
     if (reduced) return;
     for (let i = 0; i < n; i++) petals.push(makePetal(true));
     if (!petalRAF) drawPetals();
@@ -468,4 +468,74 @@
   }
   addEventListener("scroll", navSpy, { passive: true });
   navSpy();
+})();
+
+/* ═══ V4: scroll progress, Hindi toggle, team vote, dhol ═══ */
+(function () {
+  const bar = document.getElementById("scrollProgress");
+  addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+  }, { passive: true });
+
+  const langBtn = document.getElementById("langBtn");
+  let hindi = localStorage.getItem("wedding-lang") === "hi";
+  function applyLang() {
+    document.querySelectorAll("[data-en]").forEach((el) => {
+      el.textContent = hindi ? el.dataset.hi : el.dataset.en;
+    });
+    if (langBtn) langBtn.textContent = hindi ? "EN" : "हिं";
+  }
+  if (langBtn) {
+    const showLang = () => { langBtn.hidden = false; };
+    document.getElementById("openBtn")?.addEventListener("click", showLang);
+    if (new URLSearchParams(location.search).get("open") === "1") setTimeout(showLang, 500);
+    langBtn.addEventListener("click", () => {
+      hindi = !hindi;
+      localStorage.setItem("wedding-lang", hindi ? "hi" : "en");
+      applyLang();
+    });
+    applyLang();
+  }
+
+  const votes = JSON.parse(localStorage.getItem("wedding-team") || '{"bride":128,"groom":121,"mine":""}');
+  const bc = document.getElementById("teamBrideCount"), gc = document.getElementById("teamGroomCount");
+  const bb = document.getElementById("teamBride"), gb = document.getElementById("teamGroom");
+  const note = document.getElementById("teamNote");
+  function renderVotes() {
+    if (bc) bc.textContent = votes.bride + " votes";
+    if (gc) gc.textContent = votes.groom + " votes";
+    bb?.classList.toggle("picked", votes.mine === "bride");
+    gb?.classList.toggle("picked", votes.mine === "groom");
+  }
+  function vote(side) {
+    if (votes.mine === side) return;
+    if (votes.mine) votes[votes.mine]--;
+    votes[side]++; votes.mine = side;
+    localStorage.setItem("wedding-team", JSON.stringify(votes));
+    renderVotes();
+    if (note) note.textContent = side === "bride" ? "Team Muskan it is! 👰✨" : "Team Sachin it is! 🤵✨";
+    if (window.__burstPetals) window.__burstPetals(40);
+  }
+  bb?.addEventListener("click", () => vote("bride"));
+  gb?.addEventListener("click", () => vote("groom"));
+  renderVotes();
+
+  let beats = 0;
+  const dhol = document.getElementById("dholBtn"), dc = document.getElementById("dholCount");
+  dhol?.addEventListener("click", () => {
+    beats++; if (dc) dc.textContent = beats;
+    dhol.classList.add("beat");
+    setTimeout(() => dhol.classList.remove("beat"), 110);
+    try {
+      const ctx = vote._ctx || (vote._ctx = new (window.AudioContext || window.webkitAudioContext)());
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(150, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.18);
+      g.gain.setValueAtTime(0.5, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.24);
+    } catch (e) { /* silent */ }
+    if (beats % 25 === 0 && typeof burstPetals === "function") burstPetals();
+  });
 })();
