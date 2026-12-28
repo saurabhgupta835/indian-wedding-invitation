@@ -19,7 +19,7 @@ window.WEDDING_CONFIG = {
 
   // WhatsApp number for RSVP, country code + number, digits only.
   // Example: "919876543210". Leave empty to copy the RSVP message instead.
-  whatsappNumber: "",
+  whatsappNumber: "918354886311",
 
   venueName: "Sachin's House",
   venueAddress: "Sachin's House, Tighra, Uttar Pradesh 272125",
