@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z10"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z11"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1135,5 +1135,113 @@ if ("serviceWorker" in navigator) {
       document.body.appendChild(d);
       setTimeout(()=>d.remove(),10500);
     },1300);
+  }
+})();
+
+/* ═══ Animation upgrades ═══ */
+(function(){
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Name letters one by one */
+  document.querySelectorAll(".hero-names span").forEach((sp,si)=>{
+    const text=sp.textContent; sp.textContent="";
+    [...text].forEach((ch,i)=>{
+      const s=document.createElement("span"); s.className="ltr"; s.textContent=ch;
+      s.style.animationDelay=(si*0.55+i*0.09+0.3)+"s"; sp.appendChild(s);
+    });
+  });
+  /* Doors + fireworks on open */
+  const openBtn=document.getElementById("openBtn");
+  function fireworks(){
+    if(reduced) return;
+    for(let b=0;b<3;b++) setTimeout(()=>{
+      const x=20+Math.random()*60, y=18+Math.random()*30;
+      for(let i=0;i<26;i++){
+        const s=document.createElement("span"); s.className="sparkle"; s.textContent="✦";
+        s.style.left=x+"vw"; s.style.top=y+"vh"; s.style.color=["#ffe9b0","#d4af37","#ff9db0","#9fe8c9"][i%4];
+        const a=(i/26)*Math.PI*2, d=70+Math.random()*90;
+        s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d+"px");
+        document.body.appendChild(s); setTimeout(()=>s.remove(),900);
+      }
+    },b*420);
+  }
+  if(openBtn) openBtn.addEventListener("click",()=>{document.body.classList.add("opened"); setTimeout(fireworks,500);});
+  /* 3D tilt cards */
+  if(!reduced) document.querySelectorAll(".family-card,.event-card").forEach(card=>{
+    card.addEventListener("pointermove",e=>{
+      const r=card.getBoundingClientRect();
+      const rx=((e.clientY-r.top)/r.height-.5)*-8, ry=((e.clientX-r.left)/r.width-.5)*10;
+      card.style.transform=`perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+    card.addEventListener("pointerleave",()=>card.style.transform="");
+  });
+  /* Reveal variations */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+  /* Countdown flip on change */
+  document.querySelectorAll("#countdown [class*=num],#countdown strong,#countdown b").forEach(el=>{
+    new MutationObserver(()=>{el.classList.remove("flip-anim");void el.offsetWidth;el.classList.add("flip-anim");})
+      .observe(el,{childList:true,characterData:true,subtree:true});
+  });
+  /* Timeline draw + garland sway by scroll */
+  let lastY=scrollY;
+  addEventListener("scroll",()=>{
+    const tl=document.querySelector(".timeline");
+    if(tl){const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(r.height+innerHeight*.4)));tl.style.setProperty("--tl",p);}
+    const v=Math.max(-7,Math.min(7,(scrollY-lastY)*.35)); lastY=scrollY;
+    document.documentElement.style.setProperty("--sway",v+"deg");
+  },{passive:true});
+  /* Tap sparkle + touch trail */
+  let lastTrail=0;
+  document.addEventListener("pointerdown",e=>{
+    if(reduced) return;
+    for(let i=0;i<10;i++){
+      const s=document.createElement("span"); s.className="sparkle"; s.textContent="✦";
+      s.style.left=e.clientX+"px"; s.style.top=e.clientY+"px"; s.style.color="#d4af37";
+      const a=Math.random()*Math.PI*2,d=34+Math.random()*54;
+      s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d+"px");
+      document.body.appendChild(s); setTimeout(()=>s.remove(),900);
+    }
+  },{passive:true});
+  document.addEventListener("pointermove",e=>{
+    if(reduced||e.pointerType==="mouse"&&e.buttons===0) {
+      if(e.pointerType!=="touch") return;
+    }
+    const now=Date.now(); if(now-lastTrail<70) return; lastTrail=now;
+    const d=document.createElement("span"); d.className="trail-dot";
+    d.style.left=e.clientX+"px"; d.style.top=e.clientY+"px";
+    document.body.appendChild(d); setTimeout(()=>d.remove(),820);
+  },{passive:true});
+  /* Scratch sparkle trail */
+  const sc=document.getElementById("scratchCanvas");
+  if(sc) sc.addEventListener("pointermove",e=>{
+    if(reduced||Math.random()>.5) return;
+    const s=document.createElement("span"); s.className="sparkle"; s.textContent="✧";
+    s.style.left=e.clientX+"px"; s.style.top=e.clientY+"px"; s.style.color="#ffe9b0";
+    s.style.setProperty("--dx",(Math.random()*40-20)+"px"); s.style.setProperty("--dy",(-30-Math.random()*30)+"px");
+    document.body.appendChild(s); setTimeout(()=>s.remove(),900);
+  },{passive:true});
+  /* Diya wave */
+  document.addEventListener("click",e=>{
+    const diya=e.target.closest(".diya"); if(!diya) return;
+    const row=diya.parentElement; if(!row) return;
+    [...row.querySelectorAll(".diya")].forEach((d,i)=>setTimeout(()=>{d.classList.add("lit");},i*130));
+  });
+  /* Peacock floats */
+  ["left:10px","right:10px"].forEach((pos,i)=>{
+    const p=document.createElement("div"); p.className="peacock-float"; p.textContent="🦚";
+    p.setAttribute("style",pos); p.style.animationDelay=(i*1.4)+"s"; p.setAttribute("aria-hidden","true");
+    document.body.appendChild(p);
+  });
+  /* Music bars */
+  const bars=document.createElement("div"); bars.className="music-bars"; bars.innerHTML="<i></i><i></i><i></i><i></i>";
+  document.body.appendChild(bars);
+  setInterval(()=>{bars.classList.toggle("on",!!(window.__musicIsOn&&window.__musicIsOn()));},900);
+  /* Thank-you confetti rain */
+  const thanks=document.querySelector("#thankyou,.thank-you,footer");
+  if(thanks&&!reduced){
+    const tio=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){ if(window.__burstPetals) window.__burstPetals(60); fireworks(); tio.disconnect(); }
+    }),{threshold:.35});
+    tio.observe(thanks);
   }
 })();
