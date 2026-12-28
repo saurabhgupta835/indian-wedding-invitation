@@ -827,3 +827,6 @@ body.night .section-title{color:var(--royal-gold2);}
 .hero .hero-diyas{margin:.3rem 0;}
 .voice-btn{margin-top:.5rem;}
 @media(max-height:820px){.hero .shloka,.hero .ganesh{display:none;}.hero{padding-top:3.2rem!important;}}
+.hero>.mandala,.hero>.kites,.hero>.mandap{position:absolute!important;}
+.hero::before{z-index:0;}
+.hero>*{z-index:1;}
