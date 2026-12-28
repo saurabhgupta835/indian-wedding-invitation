@@ -811,3 +811,10 @@ body::before{content:"";position:fixed;inset:8px;border:2px solid rgba(212,175,5
 .reveal{transition:opacity .9s ease,transform .9s ease;}
 body.night .section-title{color:var(--royal-gold2);}
 @media (prefers-reduced-motion:reduce){.hero-names,.cover-names,.btn::after,.diya,.garland{animation:none!important;}}
+
+/* Royal hero fit fix */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5.5rem 1.2rem 8rem!important;box-sizing:border-box;}
+.hero-names{font-size:clamp(2.9rem,11vw,5.2rem)!important;line-height:1.08!important;margin:.4rem 0!important;max-width:100%;}
+.hero-line{max-width:640px;}
+.mandap-drape{opacity:.55;}
+@media(min-width:1024px){.hero-names{font-size:5.4rem!important;}}
