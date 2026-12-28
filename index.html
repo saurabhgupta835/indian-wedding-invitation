@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228d" />
+<link rel="stylesheet" href="styles.css?v=20261228e" />
 </head>
 <body>
 
@@ -80,6 +80,7 @@
     <p class="hero-date" data-bind="weddingDateLabel">Thursday, 13 May 2027</p>
     <p class="hero-venue"><span data-bind="venueName">Sachin's House</span> · <span data-bind="city">Tighra, Uttar Pradesh</span></p>
     <div class="diya-row hero-diyas" aria-hidden="true"><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span><span class="diya"></span></div>
+    <div class="baraat" aria-hidden="true"><span>🥁 🎺 🐎 🤵 🎉 🪔 👰 🌼 🥁 🎺 🐎 🎉</span></div>
     <p class="scroll-hint" aria-hidden="true">Scroll<span>⌄</span></p>
   </section>
 
@@ -135,6 +136,7 @@
       <button class="btn" id="addCalendarBtn" type="button">Add to calendar</button>
       <a class="btn btn-ghost" id="mapsBtn" href="#" target="_blank" rel="noopener">Get directions</a>
     </div>
+    <div class="map-embed"><iframe title="Wedding venue map - Sachin's House, Tighra" src="https://www.google.com/maps?q=26.8659783,83.084822&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
   </section>
 
   <!-- ══════════ OUR MEMORIES ══════════ -->
@@ -177,6 +179,18 @@
       <button class="dhol" id="dholBtn" type="button" aria-label="Tap the dhol drum">🥁</button>
       <p class="dhol-count"><strong id="dholCount">0</strong> beats</p>
     </div>
+    <div class="dhol-box">
+      <p class="dhol-title">🌿 Mehndi Lagao!</p>
+      <p class="dhol-sub">Draw your mehndi design with your finger inside the hand outline.</p>
+      <div class="mehndi-wrap"><span class="mehndi-hand" aria-hidden="true">🖐️</span><canvas id="mehndiCanvas" width="300" height="300" aria-label="Draw mehndi design"></canvas></div>
+      <button class="btn btn-ghost" id="mehndiClear" type="button">Clear mehndi</button>
+    </div>
+    <div class="dhol-box">
+      <p class="dhol-title">💛 Haldi Glow!</p>
+      <p class="dhol-sub">Rub the haldi to reveal a blessing.</p>
+      <div class="haldi-wrap"><p class="haldi-blessing">✨ Sada Suhagan Raho ✨<br />May Muskan &amp; Sachin shine like haldi gold, always.</p><canvas id="haldiCanvas" width="300" height="150" aria-label="Rub haldi to reveal blessing"></canvas></div>
+    </div>
+    <button class="btn" id="bandBtn" type="button">🎺 Baraat Band Bajao!</button>
   </section>
 
   <section class="section reveal" id="rsvp">
@@ -245,6 +259,12 @@
       <strong><span data-bind="bride">Muskan</span> &amp; <span data-bind="groom">Sachin</span></strong>
     </p>
     <p class="hashtag" data-bind="hashtag">#SachinWedsMuskan</p>
+    <div class="share-tools">
+      <img class="qr-code" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&color=5c0e14&bgcolor=fff8ec&data=https%3A%2F%2Fsachinwedsmuskan.duckdns.org%2F" alt="QR code for the wedding invitation link" loading="lazy" />
+      <p class="dhol-sub">Scan to open the invitation</p>
+      <button class="btn" id="copyInviteBtn" type="button">Copy WhatsApp invite message</button>
+      <p class="rsvp-note" id="copyInviteNote" role="status"></p>
+    </div>
     <button class="btn btn-ghost share-btn" id="shareBtn" type="button">Share this invitation</button>
   </section>
 
@@ -272,7 +292,7 @@
   </figure>
 </div>
 
-<script src="config.js?v=20261228d"></script>
-<script src="script.js?v=20261228d"></script>
+<script src="config.js?v=20261228e"></script>
+<script src="script.js?v=20261228e"></script>
 </body>
 </html>

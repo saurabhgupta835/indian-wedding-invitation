@@ -659,3 +659,25 @@ body.night .team-card { color: #f7ead2; }
 body.night .team-bride { background: linear-gradient(180deg,#4a1530,#2c1020); }
 body.night .team-groom { background: linear-gradient(180deg,#16294d,#141c30); }
 @media (max-width: 380px) { .mandap-drape { width: 62px; } .string-l { left: 56px; } .string-r { right: 56px; } }
+
+/* ══════════ V5: baraat, mehndi, haldi, QR, map ══════════ */
+.baraat { overflow: hidden; white-space: nowrap; margin: 1rem -1.2rem 0; font-size: 1.7rem; }
+.baraat span { display: inline-block; padding-left: 100%; animation: baraatWalk 16s linear infinite; }
+@keyframes baraatWalk { to { transform: translateX(-100%); } }
+.mehndi-wrap { position: relative; width: 300px; max-width: 88vw; margin: .6rem auto; }
+.mehndi-hand { position: absolute; inset: 0; display: grid; place-items: center; font-size: 11rem; opacity: .16; pointer-events: none; }
+#mehndiCanvas { width: 100%; height: auto; border: 2px dashed rgba(46,125,79,.55); border-radius: 18px;
+  background: rgba(255,251,240,.75); touch-action: none; cursor: crosshair; }
+.haldi-wrap { position: relative; width: 300px; max-width: 88vw; margin: .6rem auto; border-radius: 18px; overflow: hidden; }
+.haldi-blessing { position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+  padding: 1rem; color: var(--maroon); font-family: "Playfair Display",serif; background: #fff8ec; }
+#haldiCanvas { position: relative; width: 100%; height: auto; display: block; touch-action: none; cursor: pointer; }
+#bandBtn { margin-top: 1.2rem; }
+.rsvp-functions { border: 1px dashed rgba(201,151,63,.8); border-radius: 14px; padding: .7rem 1rem;
+  display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: center; }
+.rsvp-functions legend { padding: 0 .4rem; color: var(--maroon); font-size: .9rem; }
+.share-tools { display: grid; justify-items: center; gap: .4rem; margin: 1.2rem 0; }
+.qr-code { width: 170px; height: 170px; border: 3px solid rgba(201,151,63,.85); border-radius: 16px; background: #fff8ec; }
+.map-embed { margin-top: 1.2rem; border-radius: 18px; overflow: hidden; border: 2px solid rgba(201,151,63,.7); box-shadow: var(--shadow); }
+.map-embed iframe { width: 100%; height: 240px; border: 0; display: block; }
+@media (prefers-reduced-motion: reduce) { .baraat span { animation: none; padding-left: 0; } }

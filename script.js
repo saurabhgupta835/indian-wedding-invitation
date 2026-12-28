@@ -361,8 +361,9 @@
     const name = $("#rsvpName").value.trim();
     const guests = $("#rsvpGuests").value;
     const attending = $('input[name="attending"]:checked').value;
+    const fns = [...document.querySelectorAll('input[name="fn"]:checked')].map((x) => x.value).join(", ");
     const msg =
-      `Namaste! ${name} — ${attending} for ${cfg.bride} & ${cfg.groom}'s wedding ` +
+      `Namaste! ${name} — ${attending} for ${cfg.bride} & ${cfg.groom}'s wedding` + (fns ? ` (Functions: ${fns})` : "") + " " +
       `(${cfg.weddingDateLabel}, ${cfg.city}). Guests: ${guests}. ${cfg.hashtag || ""}`;
     const note = $("#rsvpNote");
     if (cfg.whatsappNumber) {
@@ -537,5 +538,67 @@
       o.connect(g).connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.24);
     } catch (e) { /* silent */ }
     if (beats % 25 === 0 && typeof burstPetals === "function") burstPetals();
+  });
+})();
+
+/* ═══ V5: mehndi draw, haldi rub, baraat band, copy invite ═══ */
+(function () {
+  const mc = document.getElementById("mehndiCanvas");
+  if (mc) {
+    const ctx = mc.getContext("2d");
+    ctx.strokeStyle = "#5a2d12"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    let drawing = false, last = null;
+    const pos = (e) => { const r = mc.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (mc.width / r.width), y: (e.clientY - r.top) * (mc.height / r.height) }; };
+    mc.addEventListener("pointerdown", (e) => { drawing = true; last = pos(e); mc.setPointerCapture(e.pointerId); });
+    mc.addEventListener("pointermove", (e) => { if (!drawing) return; const p = pos(e);
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; });
+    ["pointerup", "pointercancel"].forEach((t) => mc.addEventListener(t, () => { drawing = false; }));
+    document.getElementById("mehndiClear")?.addEventListener("click", () => ctx.clearRect(0, 0, mc.width, mc.height));
+  }
+  const hc = document.getElementById("haldiCanvas");
+  if (hc) {
+    const ctx = hc.getContext("2d");
+    const grad = ctx.createLinearGradient(0, 0, hc.width, hc.height);
+    grad.addColorStop(0, "#f6b81f"); grad.addColorStop(1, "#e07b1f");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, hc.width, hc.height);
+    ctx.fillStyle = "rgba(92,14,20,.85)"; ctx.font = "bold 20px Georgia"; ctx.textAlign = "center";
+    ctx.fillText("💛 Rub the haldi 💛", hc.width / 2, hc.height / 2 + 7);
+    ctx.globalCompositeOperation = "destination-out";
+    let rubbing = false;
+    const rub = (e) => { const r = hc.getBoundingClientRect();
+      const x = (e.clientX - r.left) * (hc.width / r.width), y = (e.clientY - r.top) * (hc.height / r.height);
+      ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.fill(); };
+    hc.addEventListener("pointerdown", (e) => { rubbing = true; hc.setPointerCapture(e.pointerId); rub(e); });
+    hc.addEventListener("pointermove", (e) => { if (rubbing) rub(e); });
+    ["pointerup", "pointercancel"].forEach((t) => hc.addEventListener(t, () => { rubbing = false; }));
+  }
+  document.getElementById("bandBtn")?.addEventListener("click", () => {
+    if (window.__burstPetals) window.__burstPetals(60);
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [392, 440, 494, 587, 659, 587, 494, 440, 392, 440, 587, 784];
+      notes.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + i * 0.22;
+        o.type = "sawtooth"; o.frequency.value = f;
+        const flt = ctx.createBiquadFilter(); flt.type = "lowpass"; flt.frequency.value = 1800;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.12, t + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+        o.connect(flt).connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.26);
+        const d = ctx.createOscillator(), dg = ctx.createGain();
+        d.frequency.setValueAtTime(140, t); d.frequency.exponentialRampToValueAtTime(55, t + 0.15);
+        dg.gain.setValueAtTime(0.35, t); dg.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        d.connect(dg).connect(ctx.destination); d.start(t); d.stop(t + 0.2);
+      });
+    } catch (e) { /* silent */ }
+  });
+  document.getElementById("copyInviteBtn")?.addEventListener("click", async () => {
+    const guest = new URLSearchParams(location.search).get("to");
+    const link = "https://sachinwedsmuskan.duckdns.org/" + (guest ? "?to=" + encodeURIComponent(guest) : "");
+    const msg = "🙏 ॥ श्री गणेशाय नमः ॥ 🙏\n\nWith the blessings of our elders, we joyfully invite you to the wedding of *Muskan & Sachin* 💍\n\n🌼 Shubh Haldi — Wed, 12 May 2027\n💒 Shubh Vivah — Thu, 13 May 2027\n🌸 Milan evam Vidai & Bahu Bhoj — Fri, 14 May 2027\n📍 Sachin's House, Tighra, Uttar Pradesh\n\nOpen your personal invitation 👇\n" + link + "\n\n#SachinWedsMuskan";
+    const note = document.getElementById("copyInviteNote");
+    try { await navigator.clipboard.writeText(msg); if (note) note.textContent = "Invite message copied — paste it on WhatsApp! 💌"; }
+    catch (e) { if (note) note.textContent = msg; }
   });
 })();
