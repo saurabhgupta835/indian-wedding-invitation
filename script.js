@@ -165,6 +165,7 @@
     startPetals();
     burstPetals(36);
     startMusic();
+    if (window.__playVoiceInvite) setTimeout(window.__playVoiceInvite, 600);
     initScratch();
     revealObserver();
     setTimeout(() => cover.remove(), 1600);
@@ -701,25 +702,31 @@
   });
 })();
 
-/* ═══ Voice invitation (browser Hindi speech) ═══ */
+/* ═══ Voice invitation (browser Hindi speech, auto-plays on open) ═══ */
 (function () {
   const btn = document.getElementById("voiceInviteBtn");
-  if (!btn) return;
   const text = "श्री गणेशाय नमः। नमस्कार! बड़ों के आशीर्वाद से, हम आपको मुस्कान और सचिन के शुभ विवाह में सादर आमंत्रित करते हैं। शुभ हल्दी, बुधवार, बारह मई, दो हज़ार सत्ताईस। शुभ विवाह, गुरुवार, तेरह मई, दो हज़ार सत्ताईस। मिलन एवं विदाई और बहू भोज, शुक्रवार, चौदह मई, दो हज़ार सत्ताईस। स्थान: सचिन का घर, बघुआ, उत्तर प्रदेश। आपकी उपस्थिति ही हमारा आशीर्वाद है। कृपया पधारकर नवदंपति को आशीर्वाद दें। धन्यवाद!";
-  let speaking = false;
-  btn.addEventListener("click", () => {
-    if (!("speechSynthesis" in window)) { btn.textContent = "Voice not supported in this browser"; return; }
-    if (speaking) { speechSynthesis.cancel(); speaking = false; btn.textContent = "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; return; }
+  let speaking = false, playedOnce = false;
+  function label() { if (btn) btn.textContent = speaking ? "⏹️ रोकें · Stop voice" : "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; }
+  function play() {
+    if (!("speechSynthesis" in window) || speaking) return;
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "hi-IN"; u.rate = 0.92; u.pitch = 1;
-    const voices = speechSynthesis.getVoices();
-    const hi = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
+    const hi = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("hi"));
     if (hi) u.voice = hi;
-    u.onend = u.onerror = () => { speaking = false; btn.textContent = "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; };
+    u.onstart = () => { speaking = true; playedOnce = true; label(); };
+    u.onend = u.onerror = () => { speaking = false; label(); };
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
-    speaking = true;
-    btn.textContent = "⏹️ रोकें · Stop voice";
-  });
-  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+    speaking = true; label();
+  }
+  function stop() { if ("speechSynthesis" in window) speechSynthesis.cancel(); speaking = false; label(); }
+  window.__playVoiceInvite = function () { if (!playedOnce) play(); };
+  if (btn) btn.addEventListener("click", () => { speaking ? stop() : (playedOnce = true, play()); });
+  if ("speechSynthesis" in window) {
+    speechSynthesis.getVoices();
+    /* Try auto-play as soon as the link opens (some browsers allow it);
+       if blocked, it starts the moment the guest taps/slides to open. */
+    setTimeout(() => { if (!playedOnce) play(); }, 800);
+  }
 })();
