@@ -523,3 +523,5 @@ body.night .memory-caption { background: #2c0d18; }
 body.night .rsvp-form label, body.night .rsvp-choice legend { color: #f3d9a4; }
 body.night .rsvp-form input[type="text"], body.night .rsvp-form select,
 body.night .rsvp-form textarea, body.night .rsvp-choice { background: #2c0d18; color: #f3e3cf; }
+
+.cover-guest[hidden] { display: none; }
