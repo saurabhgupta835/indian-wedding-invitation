@@ -896,3 +896,11 @@ body.opened .drape-r{transform:scaleX(-1) translateX(-46%)!important;}
 .peacock-float{font-size:40px!important;}
 .bell-shake{animation:bellShake .9s ease-in-out 3;transform-origin:top center;display:inline-block;}
 @keyframes bellShake{0%,100%{transform:rotate(0);}25%{transform:rotate(14deg);}75%{transform:rotate(-14deg);}}
+.canva-card{max-width:520px;margin:1.4rem auto;}
+.canva-card img{width:100%;border-radius:22px;border:3px solid #d4af37;box-shadow:0 22px 50px rgba(74,8,16,.35);}
+.canva-card figcaption{text-align:center;margin-top:.6rem;font-weight:600;color:#7a1f2b;}
+.canva-posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:1rem 0;}
+.canva-posters figure{margin:0;text-align:center;}
+.canva-posters img{width:100%;border-radius:16px;border:2px solid #d4af37;box-shadow:0 12px 30px rgba(74,8,16,.25);}
+.canva-posters figcaption{margin:.45rem 0;font-weight:600;}
+.cover{background-size:cover!important;background-position:center!important;}

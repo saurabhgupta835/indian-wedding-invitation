@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z14"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z15"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1244,4 +1244,55 @@ if ("serviceWorker" in navigator) {
     }),{threshold:.35});
     tio.observe(thanks);
   }
+})();
+
+/* ═══ Canva posters: lazy load, cover background, download/share ═══ */
+(function(){
+  const cover=document.querySelector(".cover,#cover");
+  if(cover&&window.__ROYAL_BG){
+    cover.style.backgroundImage="linear-gradient(rgba(255,248,236,.88),rgba(255,243,218,.92)),url("+window.__ROYAL_BG+")";
+  }
+  let loading=null;
+  function loadPosters(){
+    if(window.__POSTERS) return Promise.resolve();
+    if(!loading) loading=new Promise((res,rej)=>{
+      const sc=document.createElement("script");
+      sc.src="posters.js?v=20261228z15"; sc.onload=res; sc.onerror=rej;
+      document.head.appendChild(sc);
+    });
+    return loading;
+  }
+  function fill(){
+    document.querySelectorAll("img[data-poster]").forEach(img=>{
+      const src=window.__POSTERS&&window.__POSTERS[img.dataset.poster];
+      if(src&&!img.src) img.src=src;
+    });
+  }
+  const targets=document.querySelectorAll("#invitation,#share,.share-more");
+  if("IntersectionObserver" in window&&targets.length){
+    const io=new IntersectionObserver(es=>{
+      if(es.some(e=>e.isIntersecting)){ loadPosters().then(fill).catch(()=>{}); io.disconnect(); }
+    },{rootMargin:"600px"});
+    targets.forEach(t=>io.observe(t));
+  } else loadPosters().then(fill).catch(()=>{});
+  document.addEventListener("click",async e=>{
+    const dl=e.target.closest("[data-download-poster]");
+    const sh=e.target.closest("[data-share-poster]");
+    if(!dl&&!sh) return;
+    const key=(dl||sh).dataset.downloadPoster||(dl||sh).dataset.sharePoster;
+    try{ await loadPosters(); fill(); }catch(err){ return; }
+    const src=window.__POSTERS[key]; if(!src) return;
+    if(dl){
+      const a=document.createElement("a"); a.href=src;
+      a.download="Muskan-Sachin-"+key+".jpg"; a.click();
+    } else {
+      try{
+        const blob=await (await fetch(src)).blob();
+        const file=new File([blob],"Muskan-Sachin-Invitation.jpg",{type:"image/jpeg"});
+        if(navigator.canShare&&navigator.canShare({files:[file]}))
+          await navigator.share({files:[file],title:"Muskan & Sachin Wedding Invitation"});
+        else { const a=document.createElement("a"); a.href=src; a.download=file.name; a.click(); }
+      }catch(err){}
+    }
+  });
 })();
