@@ -164,8 +164,9 @@
     $("#bottomNav").hidden = false;
     startPetals();
     burstPetals(36);
-    startMusic();
+    window.__musicAfterVoice = true; /* music starts only after voice finishes: no overlap */
     if (window.__playVoiceInvite) setTimeout(window.__playVoiceInvite, 600);
+    else startMusic();
     initScratch();
     revealObserver();
     setTimeout(() => cover.remove(), 1600);
@@ -714,7 +715,7 @@
       audio = new Audio(window.__VOICE_MP3);
       audio.preload = "auto";
       audio.addEventListener("playing", () => { speaking = true; playedOnce = true; label(); });
-      audio.addEventListener("ended", () => { speaking = false; label(); if (resumeMusic && window.__setMusic) window.__setMusic(true); resumeMusic = false; });
+      audio.addEventListener("ended", () => { speaking = false; label(); if ((resumeMusic || window.__musicAfterVoice) && window.__setMusic) window.__setMusic(true); resumeMusic = false; window.__musicAfterVoice = false; });
     }
     return audio;
   }
@@ -729,7 +730,7 @@
     if (p && p.catch) p.catch(() => { speaking = false; label(); });
     speaking = true; label();
   }
-  function stop() { if (audio) { audio.pause(); audio.currentTime = 0; } speaking = false; label(); if (resumeMusic && window.__setMusic) window.__setMusic(true); resumeMusic = false; }
+  function stop() { if (audio) { audio.pause(); audio.currentTime = 0; } speaking = false; label(); if ((resumeMusic || window.__musicAfterVoice) && window.__setMusic) window.__setMusic(true); resumeMusic = false; window.__musicAfterVoice = false; }
   window.__stopVoice = stop;
   window.__playVoiceInvite = function () { if (!playedOnce) play(); };
   if (btn) btn.addEventListener("click", () => { speaking ? stop() : (playedOnce = true, play()); });
