@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z17"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z18"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1257,7 +1257,7 @@ if ("serviceWorker" in navigator) {
     if(window.__POSTERS) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="posters.js?v=20261228z17"; sc.onload=res; sc.onerror=rej;
+      sc.src="posters.js?v=20261228z18"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
@@ -1304,7 +1304,7 @@ if ("serviceWorker" in navigator) {
     if(window.__SHAADI_MUSIC) return Promise.resolve();
     if(!loading) loading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="music.js?v=20261228z17"; sc.onload=res; sc.onerror=rej;
+      sc.src="music.js?v=20261228z18"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return loading;
