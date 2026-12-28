@@ -731,6 +731,19 @@
   const btn = document.getElementById("voiceInviteBtn");
   let audio = null, speaking = false, playedOnce = false, resumeMusic = false;
   function label() { if (btn) btn.textContent = speaking ? "⏹️ रोकें · Stop voice" : "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; }
+  let voiceLoading=null;
+  function loadVoice(){
+    if(window.__VOICE_MP3) return Promise.resolve();
+    if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
+      const sc=document.createElement("script");
+      sc.src="voice.js?v=20261228z9"; sc.onload=res; sc.onerror=rej;
+      document.head.appendChild(sc);
+    });
+    return voiceLoading;
+  }
+  /* Warm the voice file when the phone is idle, so first paint stays fast */
+  if("requestIdleCallback" in window) requestIdleCallback(()=>loadVoice().catch(()=>{}),{timeout:4000});
+  else setTimeout(()=>loadVoice().catch(()=>{}),2500);
   function voiceSrc(){ const l=localStorage.getItem("wedding-voice-lang")||"hi";
     return l==="en"?(window.__VOICE_EN||window.__VOICE_MP3):window.__VOICE_MP3; }
   function ensureAudio() {
@@ -744,7 +757,8 @@
     }
     return audio;
   }
-  function play() {
+  async function play() {
+    try{ await loadVoice(); }catch(e){ return; }
     const a = ensureAudio();
     if (!a || speaking) return;
     a.currentTime = 0;
@@ -1120,6 +1134,6 @@ if ("serviceWorker" in navigator) {
       d.style.animationDuration=(5+Math.random()*5)+"s";
       document.body.appendChild(d);
       setTimeout(()=>d.remove(),10500);
-    },700);
+    },1300);
   }
 })();
