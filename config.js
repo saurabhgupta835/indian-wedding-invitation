@@ -91,13 +91,6 @@ window.WEDDING_CONFIG = {
     { year: "❤️", title: "Nayi shuruaat", text: "Aapke aashirwad ke saath Muskan aur Sachin apne naye jeevan ki shuruaat karenge." },
   ],
 
-  // Seed wishes shown on the wishes wall (guests can add their own)
-  wishes: [
-    { name: "Priya & Kabir", message: "Shaadi ki taiyaari 🎉! Can't wait for the haldi and vivah. 💃" },
-    { name: "Sharma Family", message: "Heartiest congratulations to both families. See you in Baghua!" },
-    { name: "Aunty Meena", message: "May your life together be as sweet as the mithai. Blessings always. 🙏" },
-  ],
-
   // Replace `image` with your own photo paths, e.g. "photos/1.jpg".
   // Leave image empty to show the illustrated placeholder card.
   memories: [

@@ -437,23 +437,6 @@ body.locked { overflow: hidden; }
 .timeline-item h4 { font-family: "Playfair Display", serif; font-size: 1.3rem; color: var(--maroon); margin: .15rem 0 .3rem; }
 .timeline-item p { line-height: 1.7; font-weight: 300; color: #5d3a32; }
 
-/* Wishes */
-.rsvp-form textarea {
-  font-family: inherit; font-size: 1rem; font-weight: 400; color: var(--ink);
-  padding: .85rem 1rem; border-radius: 14px; width: 100%; resize: vertical;
-  border: 1px solid rgba(201,151,63,.75); background: #fffdf7; outline: none;
-}
-.rsvp-form textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(193,39,63,.16); }
-.wish-list { display: grid; gap: .85rem; margin-top: 1.6rem; }
-.wish-card {
-  padding: 1.05rem 1.15rem; border-radius: 16px; position: relative;
-  background: linear-gradient(180deg, #fffdf7, #f9ecd4);
-  border: 1px solid rgba(201,151,63,.55); box-shadow: 0 10px 24px rgba(92,14,20,.1);
-}
-.wish-card::before { content: "“"; position: absolute; top: -14px; left: 12px; font-family: "Playfair Display", serif; font-size: 2.4rem; color: var(--gold); }
-.wish-card p { line-height: 1.65; font-weight: 300; color: #5d3a32; }
-.wish-card b { display: block; margin-top: .55rem; color: var(--maroon); font-size: .9rem; letter-spacing: .04em; }
-
 /* Shagun */
 .shagun-card {
   text-align: center; padding: 2rem 1.4rem 1.7rem; border-radius: var(--radius); position: relative;
@@ -686,7 +669,6 @@ img, iframe, canvas { max-width: 100%; }
   .section-title { font-size: 2.5rem; }
   .gallery { grid-template-columns: repeat(3, 1fr); }
   .events { grid-template-columns: 1fr 1fr; }
-  .wish-list { grid-template-columns: 1fr 1fr; }
   .mandap-drape { width: 150px; height: 320px; }
   .string-l { left: 142px; } .string-r { right: 142px; }
   .mandap-string { height: 380px; }

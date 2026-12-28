@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=20261228z26" />
+<link rel="stylesheet" href="styles.css?v=20261228z27" />
 </head>
 <body>
 <div id="royalLoader" aria-hidden="true"><div class="loader-om">॥ श्री गणेशाय नमः ॥</div><div class="loader-names">Muskan ♥ Sachin</div><div class="loader-sub">Shubh Vivah · 13 May 2027</div></div>
@@ -204,7 +204,7 @@
     <p class="eyebrow" data-en="Parivaar ke saath" data-hi="परिवार के साथ">Parivaar ke saath</p>
     <h3 class="section-title" data-en="Parivaar ki Yaadein" data-hi="परिवार की यादें">Parivaar ki Yaadein</h3>
     <div class="gallery" id="gallery"></div>
-    <p class="section-text small">Tap a card to view it larger. Replace these illustrated cards with your photos in <code>config.js</code>.</p>
+    <p class="section-text small">Tap a card to view it larger.</p>
   </section>
 
   <!-- ══════════ RISHTA STORY ══════════ -->
@@ -216,14 +216,8 @@
 
   <!-- ══════════ SHAADI FUN ZONE ══════════ -->
   <section class="section reveal" id="funzone">
-    <p class="eyebrow" data-en="Apni team chunein" data-hi="अपनी टीम चुनें">Apni team chunein</p>
+    <p class="eyebrow" data-en="Shaadi ki masti" data-hi="शादी की मस्ती">Shaadi ki masti</p>
     <h3 class="section-title" data-en="Shaadi Fun Zone" data-hi="शादी मस्ती">Shaadi Fun Zone</h3>
-    <div class="team-grid">
-      <button class="team-card team-bride" id="teamBride" type="button"><span class="team-emoji">👰</span><strong>Team Muskan</strong><small id="teamBrideCount">0 votes</small></button>
-      <div class="team-vs" aria-hidden="true">VS</div>
-      <button class="team-card team-groom" id="teamGroom" type="button"><span class="team-emoji">🤵</span><strong>Team Sachin</strong><small id="teamGroomCount">0 votes</small></button>
-    </div>
-    <p class="rsvp-note" id="teamNote" role="status"></p>
     <div class="dhol-box">
       <p class="dhol-title">🥁 Dhol Bajao!</p>
       <p class="dhol-sub">Tap the dhol as fast as you can — baraat is coming!</p>
@@ -235,11 +229,6 @@
       <p class="dhol-sub">Draw your mehndi design with your finger inside the hand outline.</p>
       <div class="mehndi-wrap"><span class="mehndi-hand" aria-hidden="true">🖐️</span><canvas id="mehndiCanvas" width="300" height="300" aria-label="Draw mehndi design"></canvas></div>
       <button class="btn btn-ghost" id="mehndiClear" type="button">Clear mehndi</button>
-    </div>
-    <div class="dhol-box">
-      <p class="dhol-title">💛 Haldi Glow!</p>
-      <p class="dhol-sub">Rub the haldi to reveal a blessing.</p>
-      <div class="haldi-wrap"><p class="haldi-blessing">✨ Sada Suhagan Raho ✨<br />May Muskan &amp; Sachin shine like haldi gold, always.</p><canvas id="haldiCanvas" width="300" height="150" aria-label="Rub haldi to reveal blessing"></canvas></div>
     </div>
     <div class="dhol-box">
       <p class="dhol-title">🪔 Light a Diya for Blessings</p>
@@ -287,35 +276,14 @@
       <button class="btn btn-ghost share-big" id="shareHubBtn" type="button">🔗 Share karein</button>
     </div>
     <details class="share-more">
-      <summary>More options, posters &amp; QR ▾</summary>
+      <summary>Posters, QR &amp; Guest Link ▾</summary>
       <div class="canva-posters">
         <figure><img data-poster="royalStatus" alt="Royal WhatsApp status poster" loading="lazy" decoding="async" /><figcaption>Royal Status</figcaption><button class="btn btn-ghost" type="button" data-download-poster="royalStatus">⬇️ Download</button></figure>
         <figure><img data-poster="simpleInvite" alt="Wedding invitation card poster" loading="lazy" decoding="async" /><figcaption>Invitation Card</figcaption><button class="btn btn-ghost" type="button" data-download-poster="simpleInvite">⬇️ Download</button></figure>
         <figure><img data-poster="simpleStatus" alt="WhatsApp status poster" loading="lazy" decoding="async" /><figcaption>Status Poster</figcaption><button class="btn btn-ghost" type="button" data-download-poster="simpleStatus">⬇️ Download</button></figure>
       </div>
-      <p class="dhol-title">🎨 Posters &amp; images</p>
-      <div class="share-grid">
-        <button class="btn btn-ghost" id="storyBtn" type="button">📸 Instagram Story</button>
-        <button class="btn btn-ghost" id="countPosterBtn" type="button">🗓️ Countdown poster</button>
-        <button class="btn btn-ghost fn-poster" data-fn="Shubh Haldi|Wednesday, 12 May 2027|#e8a812" type="button">🌼 Haldi poster</button>
-        <button class="btn btn-ghost fn-poster" data-fn="Shubh Vivah|Thursday, 13 May 2027|#8e1220" type="button">💍 Vivah poster</button>
-        <button class="btn btn-ghost fn-poster" data-fn="Milan evam Vidai|Friday, 14 May 2027|#0d7a6f" type="button">🙏 Vidai poster</button>
-        <button class="btn btn-ghost fn-poster" data-fn="Bahu Bhoj|Friday, 14 May 2027|#6d28a8" type="button">🍽️ Bahu Bhoj poster</button>
-        <button class="btn btn-ghost" id="qrPosterBtn" type="button">🖨️ QR poster</button>
-        <button class="btn btn-ghost" id="dpFrameBtn" type="button">⭕ DP frame</button>
-        <button class="btn btn-ghost" id="badgeBtn" type="button">✅ "I am coming" badge</button>
-        <button class="btn btn-ghost" id="teamCardBtn" type="button">🏆 Team result card</button>
-        <button class="btn btn-ghost" id="wishCardBtn" type="button">💌 Wishes card</button>
-        <button class="btn btn-ghost" id="vcardBtn" type="button">👤 Save contact</button>
-      </div>
-      <p class="dhol-title" style="margin-top:1.2rem">✍️ Ready captions</p>
-      <div class="share-grid">
-        <button class="btn btn-ghost" id="captionHiBtn" type="button">Copy Hindi caption</button>
-        <button class="btn btn-ghost" id="captionEnBtn" type="button">Copy English caption</button>
-        <button class="btn btn-ghost" id="groupMsgBtn" type="button">Copy family group message</button>
-        <button class="btn btn-ghost" id="copyLinkBtn" type="button">🔗 Copy link</button>
-      </div>
       <div class="share-grid" style="margin-top:.8rem">
+        <button class="btn btn-ghost" id="copyLinkBtn" type="button">🔗 Copy link</button>
         <a class="btn btn-ghost" id="tgShare" target="_blank" rel="noopener">✈️ Telegram</a>
         <a class="btn btn-ghost" id="fbShare" target="_blank" rel="noopener">📘 Facebook</a>
         <a class="btn btn-ghost" id="xShare" target="_blank" rel="noopener">𝕏 Post</a>
@@ -334,11 +302,6 @@
         <button class="btn" id="copyInviteBtn" type="button">Copy WhatsApp invite message</button>
         <p class="rsvp-note" id="copyInviteNote" role="status"></p>
       </div>
-      <p class="dhol-title" style="margin-top:1.2rem">📷 Your shaadi photos</p>
-      <p class="section-text">Add your photos here and share them with family.</p>
-      <input type="file" id="guestPhotos" accept="image/*" multiple hidden />
-      <button class="btn btn-ghost" id="guestPhotosBtn" type="button">Add my photos</button>
-      <div id="guestPhotoGrid" class="guest-photo-grid"></div>
     </details>
     <p class="rsvp-note" id="shareNote" role="status"></p>
   </section>
@@ -379,8 +342,8 @@
   </figure>
 </div>
 
-<script defer src="config.js?v=20261228z26"></script>
-<script defer src="royal.js?v=20261228z26"></script>
-<script defer src="script.js?v=20261228z26"></script>
+<script defer src="config.js?v=20261228z27"></script>
+<script defer src="royal.js?v=20261228z27"></script>
+<script defer src="script.js?v=20261228z27"></script>
 </body>
 </html>
