@@ -209,7 +209,7 @@ body.locked { overflow: hidden; }
 
 /* Music */
 #musicBtn {
-  position: fixed; right: 16px; bottom: 16px; z-index: 45;
+  position: fixed; right: 16px; bottom: 96px; z-index: 45;
   width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
   border: 1px solid rgba(233,196,106,.9); color: var(--cream);
   background: linear-gradient(180deg, var(--red), var(--maroon));
@@ -379,3 +379,147 @@ body.locked { overflow: hidden; }
   border-radius: 50%; border: 1px solid rgba(233,196,106,.8); cursor: pointer;
   background: var(--maroon); color: var(--cream); font-size: 1.5rem; line-height: 1;
 }
+
+/* ══════════ v2: garland, mandala, timeline, wishes, nav, night ══════════ */
+.garland {
+  height: 26px; position: relative; z-index: 2;
+  background:
+    radial-gradient(circle at 13px 8px, #f6a609 7px, #e07b00 8px, transparent 9px),
+    radial-gradient(circle at 39px 14px, #ffd23f 7px, #f2b705 8px, transparent 9px),
+    radial-gradient(circle at 65px 8px, #e4572e 7px, #c63d17 8px, transparent 9px);
+  background-size: 78px 26px; background-repeat: repeat-x;
+  filter: drop-shadow(0 3px 4px rgba(92,14,20,.35));
+}
+.hero { position: relative; overflow: hidden; }
+.mandala {
+  position: absolute; left: 50%; top: 46%; width: 560px; height: 560px;
+  transform: translate(-50%,-50%); border-radius: 50%; pointer-events: none; opacity: .16;
+  background:
+    repeating-conic-gradient(from 0deg, rgba(201,151,63,.9) 0 2deg, transparent 2deg 12deg),
+    repeating-radial-gradient(circle, transparent 0 34px, rgba(157,27,46,.8) 34px 36px, transparent 36px 68px);
+  -webkit-mask-image: radial-gradient(circle, #000 0 62%, transparent 72%);
+          mask-image: radial-gradient(circle, #000 0 62%, transparent 72%);
+  animation: mandalaSpin 90s linear infinite;
+}
+@keyframes mandalaSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+.hero-names, .cover-names {
+  background: linear-gradient(100deg, var(--maroon) 35%, #b8860b 50%, var(--maroon) 65%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  animation: shimmer 5s ease-in-out infinite;
+}
+.hero-names em, .cover-names em { -webkit-text-fill-color: var(--gold); }
+@keyframes shimmer { 0%,100% { background-position: 110% 0; } 50% { background-position: -10% 0; } }
+.count-box strong.flip { animation: flipNum .45s ease; }
+@keyframes flipNum { 0% { transform: rotateX(72deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+.event-swatches { display: flex; gap: .45rem; margin-top: .55rem; }
+.event-swatches i {
+  width: 22px; height: 22px; border-radius: 50%; display: block;
+  border: 2px solid #fff; box-shadow: 0 2px 8px rgba(92,14,20,.3);
+}
+
+/* Timeline */
+.timeline { position: relative; margin-top: .5rem; padding-left: 30px; }
+.timeline::before {
+  content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(180deg, var(--gold-light), var(--red), var(--gold-light));
+}
+.timeline-item { position: relative; padding: 0 0 1.6rem; }
+.timeline-item:last-child { padding-bottom: .2rem; }
+.timeline-item::before {
+  content: "♥"; position: absolute; left: -30px; top: -2px;
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: .68rem; color: var(--ivory);
+  background: radial-gradient(circle at 35% 30%, var(--red-bright), var(--maroon));
+  border: 1.5px solid var(--gold-light); box-shadow: 0 4px 12px rgba(92,14,20,.35);
+}
+.timeline-year { letter-spacing: .3em; font-size: .68rem; font-weight: 600; color: var(--gold); }
+.timeline-item h4 { font-family: "Playfair Display", serif; font-size: 1.3rem; color: var(--maroon); margin: .15rem 0 .3rem; }
+.timeline-item p { line-height: 1.7; font-weight: 300; color: #5d3a32; }
+
+/* Wishes */
+.rsvp-form textarea {
+  font-family: inherit; font-size: 1rem; font-weight: 400; color: var(--ink);
+  padding: .85rem 1rem; border-radius: 14px; width: 100%; resize: vertical;
+  border: 1px solid rgba(201,151,63,.75); background: #fffdf7; outline: none;
+}
+.rsvp-form textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(193,39,63,.16); }
+.wish-list { display: grid; gap: .85rem; margin-top: 1.6rem; }
+.wish-card {
+  padding: 1.05rem 1.15rem; border-radius: 16px; position: relative;
+  background: linear-gradient(180deg, #fffdf7, #f9ecd4);
+  border: 1px solid rgba(201,151,63,.55); box-shadow: 0 10px 24px rgba(92,14,20,.1);
+}
+.wish-card::before { content: "“"; position: absolute; top: -14px; left: 12px; font-family: "Playfair Display", serif; font-size: 2.4rem; color: var(--gold); }
+.wish-card p { line-height: 1.65; font-weight: 300; color: #5d3a32; }
+.wish-card b { display: block; margin-top: .55rem; color: var(--maroon); font-size: .9rem; letter-spacing: .04em; }
+
+/* Shagun */
+.shagun-card {
+  text-align: center; padding: 2rem 1.4rem 1.7rem; border-radius: var(--radius); position: relative;
+  background: linear-gradient(165deg, #8e1626, var(--maroon-deep));
+  border: 1px solid rgba(233,196,106,.8); box-shadow: var(--shadow); color: var(--cream);
+}
+.shagun-card .section-text { color: rgba(255,248,236,.88); }
+.shagun-seal {
+  width: 58px; height: 58px; margin: 0 auto 1rem; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.4rem; color: var(--maroon);
+  background: radial-gradient(circle at 35% 30%, #ffedb5, var(--gold-light) 55%, var(--gold));
+  border: 1px solid #a97a2c; box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+.upi-id {
+  margin: 1rem auto; padding: .7rem 1rem; max-width: 320px; border-radius: 12px;
+  border: 1px dashed rgba(233,196,106,.85); background: rgba(0,0,0,.25);
+  font-weight: 600; letter-spacing: .05em; word-break: break-all; color: var(--gold-light);
+}
+.share-btn { margin-top: 1.2rem; }
+
+/* Theme + bottom nav */
+#themeBtn {
+  position: fixed; left: 16px; bottom: 96px; z-index: 45;
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(233,196,106,.9); color: var(--cream);
+  background: linear-gradient(180deg, #4a2c6d, #241233);
+  box-shadow: 0 10px 24px rgba(0,0,0,.4); font-size: 1.25rem;
+}
+#bottomNav {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 44;
+  display: flex; gap: .15rem; padding: .45rem .55rem; border-radius: 999px;
+  background: rgba(61,8,16,.92); border: 1px solid rgba(233,196,106,.65);
+  box-shadow: 0 16px 36px rgba(0,0,0,.45); backdrop-filter: blur(8px);
+  max-width: calc(100vw - 24px);
+}
+#bottomNav[hidden] { display: none; }
+#bottomNav a {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: .35rem .62rem; border-radius: 999px; text-decoration: none;
+  color: rgba(255,248,236,.78); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600;
+}
+#bottomNav a span { font-size: 1.02rem; line-height: 1; }
+#bottomNav a.active { background: linear-gradient(180deg, var(--red-bright), var(--red)); color: var(--ivory); }
+#invite { padding-bottom: 84px; }
+
+/* Night theme */
+body.night #invite {
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(233,196,106,.16), transparent 65%),
+    linear-gradient(180deg, #2b0a12, #1d060d 45%, #2b0a12);
+  color: #f3e3cf;
+}
+body.night .hero { background: radial-gradient(420px 240px at 50% 8%, rgba(233,196,106,.22), transparent 70%), linear-gradient(180deg, #38101c, #2b0a12); }
+body.night .section-title, body.night .timeline-item h4, body.night .event-card h4,
+body.night .thankyou-title, body.night .family-card h4, body.night .scratch-date { color: var(--gold-light); }
+body.night .hero-names, body.night .cover-names {
+  background: linear-gradient(100deg, #f3d9a4 35%, #fff3d6 50%, #f3d9a4 65%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+}
+body.night .section-text, body.night .hero-line, body.night .timeline-item p,
+body.night .event-meta, body.night .wish-card p, body.night .family-parents { color: #e6cdb2; }
+body.night .family-card, body.night .event-card, body.night .wish-card, body.night .scratch-wrap {
+  background: linear-gradient(180deg, #3a1220, #2c0d18); border-color: rgba(233,196,106,.45);
+}
+body.night .hero-date, body.night .memory-caption, body.night .wish-card b { color: #f3d9a4; }
+body.night .memory-caption { background: #2c0d18; }
+body.night .rsvp-form label, body.night .rsvp-choice legend { color: #f3d9a4; }
+body.night .rsvp-form input[type="text"], body.night .rsvp-form select,
+body.night .rsvp-form textarea, body.night .rsvp-choice { background: #2c0d18; color: #f3e3cf; }

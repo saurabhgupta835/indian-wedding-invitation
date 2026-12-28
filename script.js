@@ -87,6 +87,7 @@
         ${ev.dressCode ? `<span><b>Dress code:</b> ${esc(ev.dressCode)}</span>` : ""}
         ${ev.note ? `<span>${esc(ev.note)}</span>` : ""}
       </div>
+      ${ev.dressColors ? `<div class="event-swatches" aria-hidden="true">${ev.dressColors.map((c) => `<i style="background:${esc(c)}"></i>`).join("")}</div>` : ""}
       <button class="btn btn-ghost" type="button">Add to calendar</button>`;
     card.querySelector("button").addEventListener("click", () =>
       downloadICS(`${ev.name} — ${cfg.bride} & ${cfg.groom}`, ev.start, ev.end,
@@ -128,10 +129,17 @@
     let diff = wedding - new Date();
     if (isNaN(diff)) return;
     if (diff < 0) diff = 0;
-    $("#cdDays").textContent = Math.floor(diff / 86400e3);
-    $("#cdHours").textContent = pad(Math.floor(diff / 3600e3) % 24);
-    $("#cdMins").textContent = pad(Math.floor(diff / 60e3) % 60);
-    $("#cdSecs").textContent = pad(Math.floor(diff / 1e3) % 60);
+    setCount("#cdDays", Math.floor(diff / 86400e3));
+    setCount("#cdHours", pad(Math.floor(diff / 3600e3) % 24));
+    setCount("#cdMins", pad(Math.floor(diff / 60e3) % 60));
+    setCount("#cdSecs", pad(Math.floor(diff / 1e3) % 60));
+  }
+  function setCount(sel, val) {
+    const el = $(sel);
+    if (el.textContent !== String(val)) {
+      el.textContent = val;
+      el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
+    }
   }
   tick();
   setInterval(tick, 1000);
@@ -152,7 +160,11 @@
     invite.setAttribute("aria-hidden", "false");
     document.body.classList.remove("locked");
     $("#musicBtn").hidden = false;
+    $("#themeBtn").hidden = false;
+    $("#bottomNav").hidden = false;
     startPetals();
+    burstPetals(36);
+    startMusic();
     initScratch();
     revealObserver();
     setTimeout(() => cover.remove(), 1600);
@@ -255,7 +267,7 @@
       if (cleared) return;
       cleared = true;
       canvas.classList.add("cleared");
-      burstPetals(26);
+      burstPetals(70);
     }
     canvas.addEventListener("pointerdown", (e) => { scratching = true; canvas.setPointerCapture(e.pointerId); scratch(e); });
     canvas.addEventListener("pointermove", (e) => { if (scratching) scratch(e); });
@@ -331,15 +343,17 @@
     const notes = [196, 294, 392, 294];
     notes.forEach((f, i) => pluck(f, audioCtx.currentTime + i * 0.85, 0.055));
   }
-  musicBtn.addEventListener("click", async () => {
+  async function setMusic(on) {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     await audioCtx.resume();
-    musicOn = !musicOn;
+    musicOn = on;
     musicBtn.classList.toggle("playing", musicOn);
     musicBtn.setAttribute("aria-pressed", String(musicOn));
+    clearInterval(musicTimer);
     if (musicOn) { musicLoop(); musicTimer = setInterval(musicLoop, 3400); }
-    else clearInterval(musicTimer);
-  });
+  }
+  function startMusic() { setMusic(true).catch(() => {}); }
+  musicBtn.addEventListener("click", () => setMusic(!musicOn));
 
   /* ── RSVP ─────────────────────────────────────────── */
   $("#rsvpForm").addEventListener("submit", async (e) => {
@@ -362,6 +376,96 @@
         note.textContent = msg;
       }
     }
-    burstPetals(18);
+    burstPetals(50);
   });
+
+  /* ── Love story timeline ──────────────────────────── */
+  const timeline = $("#timeline");
+  (cfg.story || []).forEach((st) => {
+    const item = document.createElement("article");
+    item.className = "timeline-item";
+    item.innerHTML = `<p class="timeline-year">${esc(st.year)}</p><h4>${esc(st.title)}</h4><p>${esc(st.text)}</p>`;
+    timeline.appendChild(item);
+  });
+
+  /* ── Wishes wall (seed + guest wishes in this browser) ── */
+  const wishList = $("#wishList");
+  const WISH_KEY = "wedding-wishes";
+  function storedWishes() {
+    try { return JSON.parse(localStorage.getItem(WISH_KEY) || "[]"); } catch { return []; }
+  }
+  function renderWishes() {
+    const all = [...storedWishes(), ...(cfg.wishes || [])];
+    wishList.innerHTML = all.map((w) =>
+      `<article class="wish-card"><p>${esc(w.message)}</p><b>— ${esc(w.name)}</b></article>`).join("");
+  }
+  renderWishes();
+  $("#wishForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#wishName").value.trim();
+    const message = $("#wishMessage").value.trim();
+    if (!name || !message) return;
+    const mine = storedWishes();
+    mine.unshift({ name, message });
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(mine.slice(0, 30))); } catch {}
+    renderWishes();
+    e.target.reset();
+    $("#wishNote").textContent = "Thank you! Your wishes are on the wall ✦";
+    burstPetals(50);
+  });
+
+  /* ── Digital shagun ───────────────────────────────── */
+  const upiEl = $("#upiId");
+  if (cfg.upiId) {
+    upiEl.textContent = cfg.upiId;
+    $("#copyUpiBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cfg.upiId);
+        $("#upiNote").textContent = "UPI ID copied — thank you for your blessings 🙏";
+      } catch {
+        $("#upiNote").textContent = cfg.upiId;
+      }
+      burstPetals(30);
+    });
+  } else {
+    upiEl.hidden = true;
+    $("#copyUpiBtn").hidden = true;
+  }
+
+  /* ── Share ────────────────────────────────────────── */
+  $("#shareBtn").addEventListener("click", async () => {
+    const shareData = {
+      title: document.title,
+      text: `${cfg.bride} & ${cfg.groom} are getting married — ${cfg.weddingDateLabel}, ${cfg.city}. You're invited! ${cfg.hashtag || ""}`,
+      url: location.href.split("?")[0],
+    };
+    if (navigator.share) { try { await navigator.share(shareData); } catch {} }
+    else {
+      try { await navigator.clipboard.writeText(shareData.url); $("#shareBtn").textContent = "Link copied ✓"; }
+      catch { $("#shareBtn").textContent = shareData.url; }
+    }
+  });
+
+  /* ── Night theme ──────────────────────────────────── */
+  const themeBtn = $("#themeBtn");
+  if (localStorage.getItem("wedding-theme") === "night") document.body.classList.add("night");
+  themeBtn.addEventListener("click", () => {
+    const night = document.body.classList.toggle("night");
+    themeBtn.setAttribute("aria-pressed", String(night));
+    themeBtn.querySelector("span").textContent = night ? "☀" : "☾";
+    try { localStorage.setItem("wedding-theme", night ? "night" : "day"); } catch {}
+  });
+
+  /* ── Bottom nav active section ────────────────────── */
+  const navLinks = $$("#bottomNav a");
+  function navSpy() {
+    let current = "home";
+    navLinks.forEach((a) => {
+      const sec = document.getElementById(a.dataset.nav);
+      if (sec && sec.getBoundingClientRect().top <= innerHeight * 0.45) current = a.dataset.nav;
+    });
+    navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === current));
+  }
+  addEventListener("scroll", navSpy, { passive: true });
+  navSpy();
 })();

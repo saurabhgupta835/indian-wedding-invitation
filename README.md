@@ -22,8 +22,12 @@ JavaScript: no build step, no backend, free to host.
 - **The Celebrations** — Mehendi, Haldi, Sangeet and Wedding cards with
   time, venue, dress code and per-event calendar download
 - **WhatsApp RSVP** — name, guest count and attending choice sent in one tap
-- Falling petals, scroll-reveal animations and an optional synthesized
-  tanpura-style music toggle (no copyrighted audio)
+- **Our Love Story** timeline, **Wishes Wall** (guests add blessings),
+  **Digital Shagun** UPI envelope with copy button, and a **Share** button
+- **Bottom navigation**, **night theme** toggle, marigold garland, rotating
+  mandala, gold-shimmer names and flip countdown
+- Petal-confetti bursts, scroll-reveal animations and synthesized
+  tanpura-style music that starts when the invitation opens (no copyrighted audio)
 
 ## Make it yours
 
