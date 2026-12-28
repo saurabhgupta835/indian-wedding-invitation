@@ -165,7 +165,7 @@
     startPetals();
     burstPetals(36);
     window.__musicAfterVoice = true; /* music starts only after voice finishes: no overlap */
-    if (window.__playVoiceInvite) setTimeout(window.__playVoiceInvite, 600);
+    if (window.__playVoiceInvite) window.__playVoiceInvite();
     else startMusic();
     initScratch();
     revealObserver();
@@ -727,7 +727,7 @@
     resumeMusic = !!(window.__musicIsOn && window.__musicIsOn());
     if (resumeMusic && window.__setMusic) window.__setMusic(false);
     const p = a.play();
-    if (p && p.catch) p.catch(() => { speaking = false; label(); });
+    if (p && p.catch) p.catch(() => { speaking = false; playedOnce = false; label(); });
     speaking = true; label();
   }
   function stop() { if (audio) { audio.pause(); audio.currentTime = 0; } speaking = false; label(); if ((resumeMusic || window.__musicAfterVoice) && window.__setMusic) window.__setMusic(true); resumeMusic = false; window.__musicAfterVoice = false; }
@@ -737,4 +737,12 @@
   /* Try auto-play as soon as the link opens; if the browser blocks sound
      before a tap, it starts the moment the guest slides/taps to open. */
   setTimeout(() => { if (!playedOnce) play(); }, 800);
+  /* Guaranteed start: first touch/click anywhere on the cover page */
+  const coverEl = document.getElementById("cover");
+  if (coverEl) {
+    const kick = () => { if (!playedOnce) play(); };
+    coverEl.addEventListener("pointerdown", kick);
+    coverEl.addEventListener("touchstart", kick, { passive: true });
+    coverEl.addEventListener("click", kick);
+  }
 })();
