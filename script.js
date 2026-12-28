@@ -355,6 +355,8 @@
   }
   function startMusic() { setMusic(true).catch(() => {}); }
   musicBtn.addEventListener("click", () => setMusic(!musicOn));
+  window.__setMusic = (on) => setMusic(on).catch(() => {});
+  window.__musicIsOn = () => musicOn;
 
   /* ── RSVP ─────────────────────────────────────────── */
   $("#rsvpForm").addEventListener("submit", async (e) => {
@@ -574,7 +576,7 @@
     hc.addEventListener("pointermove", (e) => { if (rubbing) rub(e); });
     ["pointerup", "pointercancel"].forEach((t) => hc.addEventListener(t, () => { rubbing = false; }));
   }
-  document.getElementById("bandBtn")?.addEventListener("click", () => {
+  document.getElementById("bandBtn")?.addEventListener("click", () => { if (window.__stopVoice) window.__stopVoice();
     if (window.__burstPetals) window.__burstPetals(60);
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -705,15 +707,14 @@
 /* ═══ Voice invitation (recorded Hindi MP3, auto-plays on open) ═══ */
 (function () {
   const btn = document.getElementById("voiceInviteBtn");
-  let audio = null, speaking = false, playedOnce = false;
+  let audio = null, speaking = false, playedOnce = false, resumeMusic = false;
   function label() { if (btn) btn.textContent = speaking ? "⏹️ रोकें · Stop voice" : "🔊 हिंदी निमंत्रण सुनें · Listen to voice invitation"; }
   function ensureAudio() {
     if (!audio && window.__VOICE_MP3) {
       audio = new Audio(window.__VOICE_MP3);
       audio.preload = "auto";
       audio.addEventListener("playing", () => { speaking = true; playedOnce = true; label(); });
-      audio.addEventListener("ended", () => { speaking = false; label(); });
-      audio.addEventListener("pause", () => { speaking = false; label(); });
+      audio.addEventListener("ended", () => { speaking = false; label(); if (resumeMusic && window.__setMusic) window.__setMusic(true); resumeMusic = false; });
     }
     return audio;
   }
@@ -721,11 +722,15 @@
     const a = ensureAudio();
     if (!a || speaking) return;
     a.currentTime = 0;
+    /* No overlap: pause background music while the voice speaks */
+    resumeMusic = !!(window.__musicIsOn && window.__musicIsOn());
+    if (resumeMusic && window.__setMusic) window.__setMusic(false);
     const p = a.play();
     if (p && p.catch) p.catch(() => { speaking = false; label(); });
     speaking = true; label();
   }
-  function stop() { if (audio) { audio.pause(); audio.currentTime = 0; } speaking = false; label(); }
+  function stop() { if (audio) { audio.pause(); audio.currentTime = 0; } speaking = false; label(); if (resumeMusic && window.__setMusic) window.__setMusic(true); resumeMusic = false; }
+  window.__stopVoice = stop;
   window.__playVoiceInvite = function () { if (!playedOnce) play(); };
   if (btn) btn.addEventListener("click", () => { speaking ? stop() : (playedOnce = true, play()); });
   /* Try auto-play as soon as the link opens; if the browser blocks sound
