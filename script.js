@@ -736,7 +736,7 @@
     if(window.__VOICE_MP3) return Promise.resolve();
     if(!voiceLoading) voiceLoading=new Promise((res,rej)=>{
       const sc=document.createElement("script");
-      sc.src="voice.js?v=20261228z13"; sc.onload=res; sc.onerror=rej;
+      sc.src="voice.js?v=20261228z14"; sc.onload=res; sc.onerror=rej;
       document.head.appendChild(sc);
     });
     return voiceLoading;
@@ -1164,7 +1164,7 @@ if ("serviceWorker" in navigator) {
       }
     },b*420);
   }
-  if(openBtn) openBtn.addEventListener("click",()=>{document.body.classList.add("opened"); setTimeout(fireworks,500);});
+  if(openBtn) openBtn.addEventListener("click",()=>{document.body.classList.add("opened"); document.querySelector(".ganesh")?.classList.add("bell-shake"); setTimeout(fireworks,500);});
   /* 3D tilt cards */
   if(!reduced) document.querySelectorAll(".family-card,.event-card").forEach(card=>{
     card.addEventListener("pointermove",e=>{
